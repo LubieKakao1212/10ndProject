@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Profiling;
 using Util;
 using Util.MarchingSquares;
 
@@ -15,14 +16,18 @@ public class TestChunk : MonoBehaviour
 
     void Start()
     {
-        FiniteGrid<float> grid = new FiniteGrid<float>(new Vector2Int(32, 32));
+        FiniteGrid<float> grid = new FiniteGrid<float>(new Vector2Int(128, 128));
 
         foreach (var pos in grid.Bounds.allPositionsWithin)
         {
-            grid[pos] = noise.cnoise(new float2(pos.x * frequency, pos.y * frequency));
+            var v = noise.cnoise(new float2(pos.x * frequency, pos.y * 0.1f)) - pos.y * 0.1f + 4f;
+
+            v = Mathf.Round(v * 255) / 255;
+
+            grid[pos] = v;
         }
 
-        var res = Marcher.March(grid, true);
+        var res = Marcher.March(grid, false);
         
         var mesh = new Mesh();
         mesh.SetVertices(res.verticies);

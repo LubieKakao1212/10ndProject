@@ -123,7 +123,9 @@ namespace Util.MarchingSquares
             {
                 List<Vector2> path = new List<Vector2>();
 
-                path.Add(startEdge.p1 + startPos);
+                path.Add(startEdge.p1 / 2f + startPos);
+                //decrement counter for source
+                visited[startPos]--;
 
                 //--Forward Pass--
                 var res = PathPass(startPos, startEdge.p1Side, visited, grid, out var looped, out var interupted);
@@ -134,10 +136,12 @@ namespace Util.MarchingSquares
                 }
 
                 path.Capacity += res.Count;
+                path.AddRange(res);
 
                 //--Backward Pass--
                 if (!looped)
                 {
+                    path.Insert(0, startEdge.p2 / 2f + startPos);
                     res = PathPass(startPos, startEdge.p2Side, visited, grid, out looped, out interupted);
 
                     if (interupted)
