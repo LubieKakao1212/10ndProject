@@ -32,8 +32,8 @@ public class TestChunk : MonoBehaviour
 
             v *= 8f;
 
-            v = Mathf.Floor(Mathf.Clamp(v, -1f, 1f) * 4f);
-            v = v / 4f;
+            v = Mathf.Floor(Mathf.Clamp(v, -1f, 1f) * 256f);
+            v = v / 256f;
 
             grid[pos] = v;
         }
