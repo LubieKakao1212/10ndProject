@@ -155,6 +155,10 @@ namespace Util.MarchingSquares
                     res.Reverse();
                     path.InsertRange(0, res);
                 }
+                else
+                {
+                    path.Add(startEdge.p1 / 2f + startPos);
+                }
 
                 return path;
             }
