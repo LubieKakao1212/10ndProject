@@ -28,7 +28,9 @@ public class TestChunk : MonoBehaviour
 
             d *= 2f;
 
-            var v = noise.cnoise(new float2(pos.x * frequency, pos.y * frequency)) + d - 1.5f;
+            //var v = noise.cnoise(new float2(pos.x * frequency, pos.y * frequency)) + d - 1.5f;
+
+            var v = d - 0.0125f;
 
             v *= 8f;
 

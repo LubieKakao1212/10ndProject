@@ -12,22 +12,28 @@ namespace Util.MarchingSquares
     {
         public static Result March(FiniteGrid<float> values, bool hollow = false)
         {
-            var size = values.Bounds.size;
+            return March(values, values.Bounds, hollow);
+        }
+        
+        public static Result March(FiniteGrid<float> values, RectInt bounds, bool hollow = false)
+        {
+            var size = bounds.size;
             List<Vector3> verticies = new List<Vector3>();
             List<int> triangles = new List<int>();
-            FiniteGrid<(Edge?, Edge?)> edges = new FiniteGrid<(Edge?, Edge?)>(values.Bounds.size - Vector2Int.one);
+            FiniteGrid<(Edge?, Edge?)> edges = new FiniteGrid<(Edge?, Edge?)>(size - Vector2Int.one);
 
             for (int y = 0; y < size.y - 1; y++)
                 for (int x = 0; x < size.x - 1; x++)
                 {
                     int patternConfig = 0;
 
-                    var pos = new Vector2Int(x, y);
+                    var destPos = new Vector2Int(x, y);
+                    var sourcePos = destPos + bounds.position;
 
-                    float d00 = values[pos];
-                    float d10 = values[new Vector2Int(x + 1, y    )];
-                    float d11 = values[new Vector2Int(x + 1, y + 1)];
-                    float d01 = values[new Vector2Int(x    , y + 1)];
+                    float d00 = values[sourcePos                   ];
+                    float d10 = values[sourcePos + Vector2Int.right];
+                    float d11 = values[sourcePos + Vector2Int.one  ];
+                    float d01 = values[sourcePos + Vector2Int.up   ];
                     
                     patternConfig |= d11 < 0 ? 0 : 1 << 0;
                     patternConfig |= d10 < 0 ? 0 : 1 << 1;
@@ -40,8 +46,9 @@ namespace Util.MarchingSquares
                     }
 
                     var patternProvider = MarchingSquaresHelper.GetPattern((byte)patternConfig);
-
-                    var pattern = patternProvider.Get(((d11 + d10 + d00 + d01) / 4f) > 0);
+                    
+                    //We are comparing to 0 so sm will yield same result as arihmetic mean
+                    var pattern = patternProvider.Get((d11 + d10 + d00 + d01) > 0);
 
                     int vCount = verticies.Count;
 
@@ -65,7 +72,7 @@ namespace Util.MarchingSquares
 
                     verticies.AddRange(squareVerticies.Select((v) => new Vector3(x + v.x / 2f, y + v.y / 2f, 0)));
 
-                    edges[pos] = (e1, e2);
+                    edges[destPos] = (e1, e2);
                 }
 
             return new Result(verticies, triangles, edges);
@@ -111,6 +118,11 @@ namespace Util.MarchingSquares
                         
                         foreach (var startEdge in startDualEdge.EnumerateNotNull())
                         {
+                            //Check needed for dual edge tiles
+                            if (visited[vIdx] <= 0)
+                            {
+                                break;
+                            }
                             paths.Add(Path(startEdge, startPos, visited, grid));
                         }
                     }
@@ -240,14 +252,14 @@ namespace Util.MarchingSquares
             private (Vector2 exitPoint, CardinalDirection exitSide)? SolveEdge(CardinalDirection entryDirection, ref (Edge? e1, Edge? e2) dualEdge)
             {
                 var v = dualEdge.e1?.GetExit(entryDirection);
-                if (v != null)
+                if (v != null && v.Value.exitSide != CardinalDirection.None)
                 {
                     dualEdge.e1 = null;
                     return v;
                 }
 
                 v = dualEdge.e2?.GetExit(entryDirection);             
-                if (v != null)
+                if (v != null && v.Value.exitSide != CardinalDirection.None)
                 {
                     dualEdge.e2 = null;
                     return v;
