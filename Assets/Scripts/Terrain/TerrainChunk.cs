@@ -4,65 +4,68 @@ using UnityEngine;
 using Util;
 using Util.MarchingSquares;
 
-public class TerrainChunk : MonoBehaviour
+namespace Terrain
 {
-    [SerializeField]
-    private MeshFilter meshFilter;
-
-    [SerializeField]
-    private Transform colliderParent;
-
-    [SerializeField]
-    private EdgeCollider2D colliderPrefab;
-
-    public void Remesh(FiniteGrid<float> grid, RectInt bounds)
+    public class TerrainChunk : MonoBehaviour
     {
-        CleanupMesh();
+        [SerializeField]
+        private MeshFilter meshFilter;
 
-        ConstructMesh(grid, bounds);
-    }
+        [SerializeField]
+        private Transform colliderParent;
 
-    private void ConstructMesh(FiniteGrid<float> grid, RectInt bounds)
-    {
+        [SerializeField]
+        private EdgeCollider2D colliderPrefab;
+
+        public void Remesh(FiniteGrid<float> grid, RectInt bounds)
+        {
+            CleanupMesh();
+
+            ConstructMesh(grid, bounds);
+        }
+
+        private void ConstructMesh(FiniteGrid<float> grid, RectInt bounds)
+        {
 #if DEBUG_INFO
         var timer = System.Diagnostics.Stopwatch.StartNew();
 #endif
-        var res = Marcher.March(grid, bounds, false);
+            var res = Marcher.March(grid, bounds, false);
 #if DEBUG_INFO
         Debug.Log($"Marching for chunk[{bounds}] finished in {timer.Elapsed}");
 #endif
 
-        var mesh = new Mesh();
-        mesh.SetVertices(res.verticies);
-        mesh.SetTriangles(res.indicies, 0);
+            var mesh = new Mesh();
+            mesh.SetVertices(res.verticies);
+            mesh.SetTriangles(res.indicies, 0);
 
-        GetComponent<MeshFilter>().mesh = mesh;
+            GetComponent<MeshFilter>().mesh = mesh;
 
 #if DEBUG_INFO
         timer.Restart();
 #endif
-        var paths = res.GetPaths();
+            var paths = res.GetPaths();
 #if DEBUG_INFO
         Debug.Log($"Edge generation for chunk[{bounds}] finished in {timer.Elapsed}");
 #endif
 
-        foreach (var path in paths)
-        {
-            var collider = Instantiate(colliderPrefab, colliderParent);
+            foreach (var path in paths)
+            {
+                var collider = Instantiate(colliderPrefab, colliderParent);
 
-            collider.SetPoints(path);
+                collider.SetPoints(path);
+            }
         }
-    }
 
-    private void CleanupMesh()
-    {
-        if (meshFilter.mesh != null)
+        private void CleanupMesh()
         {
-            Destroy(meshFilter.mesh);
-        }
-        for (int i = 0; i < colliderParent.childCount; i++)
-        {
-            Destroy(colliderParent.GetChild(i).gameObject);
+            if (meshFilter.mesh != null)
+            {
+                Destroy(meshFilter.mesh);
+            }
+            for (int i = 0; i < colliderParent.childCount; i++)
+            {
+                Destroy(colliderParent.GetChild(i).gameObject);
+            }
         }
     }
 }

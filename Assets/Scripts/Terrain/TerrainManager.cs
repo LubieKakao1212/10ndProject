@@ -25,7 +25,10 @@ namespace Terrain
         [Min(2)]
         [SerializeField]
         private byte bitsPerCell = 8;
-        
+
+        [field: SerializeField]
+        public Grid WorldSpaceGrid { get; private set; }
+
         private HashSet<Vector2Int> dirtyChunks;
 
         private Dictionary<Vector2Int, TerrainChunk> chunks;
@@ -62,9 +65,9 @@ namespace Terrain
             Instance = this;
 
             //Random.InitState(1337);
-            //var testArr = Enumerable.Repeat(1, terrainSize.x * terrainSize.y).Select((_) => Random.Range(-1f, 1f)).ToArray();
+            var testArr = Enumerable.Repeat(1, terrainSize.x * terrainSize.y).Select((_) => Random.Range(1f, 1f)).ToArray();
 
-            grid = new FiniteGrid<float>(terrainSize);
+            grid = new FiniteGrid<float>(terrainSize, testArr);
 
             chunks = new Dictionary<Vector2Int, TerrainChunk>();
             dirtyChunks = new HashSet<Vector2Int>();
@@ -74,7 +77,7 @@ namespace Terrain
 
             foreach (var c in chunkCount.allPositionsWithin)
             {
-                chunks.Add(c, Instantiate(chunkPrefab, (Vector2)(c * chunkSize), Quaternion.identity, transform));
+                chunks.Add(c, Instantiate(chunkPrefab, (Vector3)(Vector2)(c * chunkSize) + transform.position, Quaternion.identity, transform));
                 dirtyChunks.Add(c);
             }
             RemeshChanges();
@@ -85,20 +88,27 @@ namespace Terrain
 #if DEBUG_INFO
         var timer = System.Diagnostics.Stopwatch.StartNew();
 #endif
+
             foreach (var c in dirtyChunks)
             {
                 chunks[c].Remesh(grid, new RectInt(c * chunkSize, chunkSize1));
             }
+            dirtyChunks.Clear();
+
 #if DEBUG_INFO
-        Debug.Log($"Map Remesh finished in {timer.Elapsed}");
+            Debug.Log($"Map Remesh finished in {timer.Elapsed}");
 #endif
         }
 
         private float PrepareValue(float value)
         {
             var scale = (1 << (bitsPerCell - 1));
-            return Mathf.Round(Mathf.Clamp(value, 0f, 1f) * scale) / scale;
+            return Mathf.Round(Mathf.Clamp(value, -1f, 1f) * scale) / scale;
         }
-        
+
+        public bool IsInBounds(Vector2Int cell)
+        {
+            return grid.Bounds.Contains(cell);
+        }
     }
 }
