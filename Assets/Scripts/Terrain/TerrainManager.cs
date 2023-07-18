@@ -10,9 +10,7 @@ namespace Terrain
     public class TerrainManager : MonoBehaviour
     {
         public static TerrainManager Instance { get; private set; }
-
-        private FiniteGrid<float> grid;
-
+        
         [SerializeField]
         private Vector2Int terrainSize;
 
@@ -28,9 +26,7 @@ namespace Terrain
 
         [field: SerializeField]
         public Grid WorldSpaceGrid { get; private set; }
-
-        private HashSet<Vector2Int> dirtyChunks;
-
+        
         private Dictionary<Vector2Int, TerrainChunk> chunks;
 
         private Vector2Int chunkSize1;
@@ -99,13 +95,7 @@ namespace Terrain
             Debug.Log($"Map Remesh finished in {timer.Elapsed}");
 #endif
         }
-
-        private float PrepareValue(float value)
-        {
-            var scale = (1 << (bitsPerCell - 1));
-            return Mathf.Round(Mathf.Clamp(value, -1f, 1f) * scale) / scale;
-        }
-
+        
         public bool IsInBounds(Vector2Int cell)
         {
             return grid.Bounds.Contains(cell);

@@ -14,6 +14,8 @@ namespace Util
 
         public IEnumerable<T> Content => content;
 
+        public T[] RawContent => content;
+
         public T this[Vector2Int pos] 
         { 
             get => content[PosToIndex(pos)];
