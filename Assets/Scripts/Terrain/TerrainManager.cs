@@ -9,7 +9,10 @@ namespace Terrain
 {
     public class TerrainManager : MonoBehaviour
     {
-        public static TerrainManager Instance { get; private set; }
+        //Hidden for now
+        protected static TerrainManager Instance { get; private set; }
+
+        public int CellCount => terrainSize.x * terrainSize.y;
 
         private FiniteGrid<float> grid;
 
@@ -57,6 +60,16 @@ namespace Terrain
 
             var chunk = new Vector2Int(pos.x / chunkSize.x, pos.y / chunkSize.y);
             dirtyChunks.Add(chunk);
+        }
+
+        internal void SilentSetValue(int idx, float value)
+        {
+            grid[idx] = value;
+        }
+
+        internal float GetValue(int index)
+        {
+            return grid[index];
         }
 
         private void Awake()

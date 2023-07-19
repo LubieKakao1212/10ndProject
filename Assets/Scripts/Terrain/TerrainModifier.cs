@@ -47,8 +47,8 @@ namespace Terrain
         [ContextMenu("DoDamage")]
         private void DoDamage()
         {
-            TerrainManager.Instance.SilentModifyCircle(transform.position, radius.Value, delta.Value, falloff.Value, falloffType);
-            TerrainManager.Instance.RemeshChanges();
+            //TerrainManager.Instance.SilentModifyCircle(transform.position, radius.Value, delta.Value, falloff.Value, falloffType);
+            //TerrainManager.Instance.RemeshChanges();
         }
 
         private void OnDrawGizmosSelected()

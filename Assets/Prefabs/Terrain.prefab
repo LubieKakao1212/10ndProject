@@ -54,6 +54,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6235421648284623640}
   - component: {fileID: 6235421648284623643}
+  - component: {fileID: 8655246275506316363}
+  - component: {fileID: 357659944509251259}
   m_Layer: 0
   m_Name: Terrain
   m_TagString: Untagged
@@ -94,3 +96,45 @@ MonoBehaviour:
   chunkPrefab: {fileID: 1250884011690574917, guid: b9fa1c0dff84acf42ab876543e68cd4a, type: 3}
   bitsPerCell: 8
   <WorldSpaceGrid>k__BackingField: {fileID: 7764321737462288569}
+--- !u!114 &8655246275506316363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6235421648284623641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1e6f421a2117814a9b6f5e5eae391fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  terrainManager: {fileID: 6235421648284623643}
+--- !u!114 &357659944509251259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6235421648284623641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 334c2a3facb248ac8c1a599797c52dae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  forceNetworkId: 0
+  networkId: 8
+  predictableFor:
+    playerIndex: -2
+  isUpdatableForNonOwners: 0
+  visibleFor:
+    playerIndex: -3
+  stateFrequencyStages:
+  - stageDurationInMiliseconds: 500
+    frequencyInMiliseconds: 30
+    maxStageDurationInMiliseconds: 5000
+  - stageDurationInMiliseconds: 1000
+    frequencyInMiliseconds: 200
+    maxStageDurationInMiliseconds: 5000
+  - stageDurationInMiliseconds: 1000
+    frequencyInMiliseconds: 1000
+    maxStageDurationInMiliseconds: 5000
