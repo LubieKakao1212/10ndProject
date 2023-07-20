@@ -8,47 +8,55 @@ namespace Terrain
 {
     public class TerrainModifier : ElympicsMonoBehaviour, IInitializable, IUpdatable
     {
+        [Min(0f)]
         [SerializeField]
-        private ElympicsFloat radius;
+        private float radius;
         [SerializeField]
-        private ElympicsFloat delta;
+        private float delta;
 
+        [Range(0f, 1f)]
         [SerializeField]
-        private ElympicsFloat falloff;
+        private float falloff;
         
         [SerializeField]
         private FalloffType falloffType = FalloffType.Exponential | FalloffType.Quintic;
+
+        [SerializeField]
+        private TerrainManager terrain;
+        [SerializeField]
+        private TerrainSync sync;
 
         private bool wasUsed;
 
         public void Update()
         {
-            if (!wasUsed)
+            /*if (!wasUsed)
             {
                 DoDamage();
                 wasUsed = false;
-            }
+            }*/
         }
 
         public void Initialize()
         {
-            radius = new ElympicsFloat();
+            /*radius = new ElympicsFloat();
             delta = new ElympicsFloat();
-            falloff = new ElympicsFloat();
+            falloff = new ElympicsFloat();*/
         }
 
         public void SetData(float radius, float falloff, float delta = -1.5f)
         {
-            this.radius.Value = radius;
-            this.falloff.Value = falloff;
-            this.delta.Value = delta;
+            this.radius = radius;
+            this.falloff = falloff;
+            this.delta = delta;
         }
 
         [ContextMenu("DoDamage")]
-        private void DoDamage()
+        public void DoDamage()
         {
-            //TerrainManager.Instance.SilentModifyCircle(transform.position, radius.Value, delta.Value, falloff.Value, falloffType);
-            //TerrainManager.Instance.RemeshChanges();
+            terrain.SilentModifyCircle(transform.position, radius, delta, falloff, falloffType);
+            terrain.RemeshChanges();
+            sync.WriteTerrain();
         }
 
         private void OnDrawGizmosSelected()
@@ -56,7 +64,7 @@ namespace Terrain
             var c = Gizmos.color;
             Gizmos.color = Color.red;
 
-            Gizmos.DrawWireSphere(transform.position, radius.Value);
+            Gizmos.DrawWireSphere(transform.position, radius);
 
             Gizmos.color = c;
         }

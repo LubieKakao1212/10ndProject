@@ -25,9 +25,9 @@ namespace Terrain
         [SerializeField]
         private TerrainChunk chunkPrefab;
 
-        [Min(2)]
-        [SerializeField]
-        private byte bitsPerCell = 8;
+        [field: Min(2)]
+        [field: SerializeField]
+        public byte bitsPerCell { get; private set; } = 8;
 
         [field: SerializeField]
         public Grid WorldSpaceGrid { get; private set; }
@@ -78,7 +78,7 @@ namespace Terrain
             Instance = this;
 
             //Random.InitState(1337);
-            var testArr = Enumerable.Repeat(1, terrainSize.x * terrainSize.y).Select((_) => Random.Range(1f, 1f)).ToArray();
+            var testArr = Enumerable.Repeat(PrepareValue(1f), terrainSize.x * terrainSize.y).ToArray();//.Select((_) => Random.Range(1f, 1f)).ToArray();
 
             grid = new FiniteGrid<float>(terrainSize, testArr);
 
@@ -113,10 +113,26 @@ namespace Terrain
 #endif
         }
 
+        internal void RemeshAll()
+        {
+#if DEBUG_INFO
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+#endif
+
+            foreach (var c in chunks)
+            {
+                c.Value.Remesh(grid, new RectInt(c.Key * chunkSize, chunkSize1));
+            }
+            
+#if DEBUG_INFO
+            Debug.Log($"Map RemeshAll finished in {timer.Elapsed}");
+#endif
+        }
+
         private float PrepareValue(float value)
         {
             var scale = (1 << (bitsPerCell - 1));
-            return Mathf.Round(Mathf.Clamp(value, -1f, 1f) * scale) / scale;
+            return Mathf.Floor(Mathf.Clamp(value, -1f, 0.999f) * scale) / scale;
         }
 
         public bool IsInBounds(Vector2Int cell)

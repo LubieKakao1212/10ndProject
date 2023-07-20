@@ -46,6 +46,8 @@ namespace Terrain
             
             var count = terrainManager.CellCount;
 
+            var depth = (1 << (terrainManager.bitsPerCell - 1));
+
             for (int i = 0; i < batchCount; i++)
             {
                 ulong value = 0;
@@ -56,7 +58,7 @@ namespace Terrain
                 for (int i0 = start; i0 < end; i0++)
                 {
                     value <<= byteSizeBit;
-                    var encoded = (sbyte)(terrainManager.GetValue(i0) * byteSizeBitMask);
+                    var encoded = (sbyte)(terrainManager.GetValue(i0) * depth);
                     value |= unchecked((byte)encoded);
                 }
 
@@ -70,10 +72,13 @@ namespace Terrain
         {
             if (Elympics.IsServer)
             {
-                throw new System.InvalidOperationException($"Cannot use {nameof(ReadTerrain)} on server. Server has authority.");
+                //Server has authority over terrain
+                return;
+                //throw new System.InvalidOperationException($"Cannot use {nameof(ReadTerrain)} on server. Server has authority.");
             }
 
             var count = terrainManager.CellCount;
+            var depth = (1 << (terrainManager.bitsPerCell - 1));
 
             for (int i = 0; i < batchCount; i++)
             {
@@ -82,16 +87,18 @@ namespace Terrain
                 int start = i * longSize;
                 int end = Mathf.Min(start + longSize, count);
 
-                for (int i0 = start; i0 < end; i0++)
+                //Reverse order
+                for (int i0 = end; i0 > start; i0--)
                 {
                     byte encoded = (byte)(value & byteSizeBitMask);
-                    var decoded = ((float)unchecked((sbyte) encoded)) / byteSizeBitMask;
-                    terrainManager.SilentSetValue(i0, decoded);
+                    var decoded = ((float)unchecked((sbyte) encoded)) / depth;
+                    terrainManager.SilentSetValue(i0 - 1, decoded);
+                    value >>= byteSizeBit;
                 }
             }
 
             //Probably needs to be moved to Update or something
-            terrainManager.RemeshChanges();
+            terrainManager.RemeshAll();
         }
     }
 }

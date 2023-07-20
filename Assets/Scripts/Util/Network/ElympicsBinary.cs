@@ -1,11 +1,6 @@
 using Elympics;
-using JetBrains.Annotations;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
-using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace Util.Network
 {
@@ -28,7 +23,8 @@ namespace Util.Network
         /// <param name="dataCount">In bytes</param>
         public ElympicsBinary(int dataCountInLongs, bool enabledSynchronization = true) : base(new Data(dataCountInLongs), enabledSynchronization, new EqualityComparer())
         {
-            data2 = new ulong[dataCountInLongs]; 
+            data2 = new ulong[dataCountInLongs];
+            LCount = dataCountInLongs;
         }
         
         public ulong GetValueAt(int idx)
@@ -43,7 +39,7 @@ namespace Util.Network
 
         public void SubmitChanges()
         {
-            var d = Value;
+            var d = new Data(LCount);//GetDataWithDirty(true);
             data2.CopyTo(d.data, 0);
 
             Value = d;
@@ -51,10 +47,12 @@ namespace Util.Network
 
         public override void Serialize(BinaryWriter bw)
         {
-            for (int i = 0; i < LCount; i++)  
+            for (int i = 0; i < LCount; i++)
             {
                 bw.Write(Value.data[i]);
             }
+
+            Value = GetDataWithDirty(false);
         }
 
         public override void Deserialize(BinaryReader br, bool ignoreTolerance = false)
@@ -70,32 +68,45 @@ namespace Util.Network
             var dataOut = new Data(LCount);
             for (int i = 0; i < LCount; i++) 
             {
-                dataOut.data[i] = br.ReadByte();
+                dataOut.data[i] = br.ReadUInt64();
             }
 
             return dataOut;
         }
 
+        private Data GetDataWithDirty(bool dirty)
+        {
+            var d = Value;
+            d.dirty = dirty;
+
+            return d;
+        }
+
         public struct Data : IEquatable<Data>
         {
             internal ulong[] data { get; private set; }
-            
+
+            internal bool dirty;
+
             public Data(int sizeInLongs)
             {
                 data = new ulong[sizeInLongs];
+                dirty = false;
             }
 
             internal Data(ulong[] data)
             {
                 this.data = data;
+                dirty = false;
             }
 
             public bool Equals(Data other)
             {
+                /*return false;
                 //Should be good enough for now
-                return false;
+                return !dirty;*/
 
-                /*
+                
                 if (data.Length != other.data.Length)
                 {
                     return false;
@@ -107,7 +118,7 @@ namespace Util.Network
                         return false;
                     }
                 }
-                return true;*/
+                return true;
             }
         }
 
