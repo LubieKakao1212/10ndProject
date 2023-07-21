@@ -279,6 +279,7 @@ GameObject:
   - component: {fileID: 1830605519}
   - component: {fileID: 1830605518}
   - component: {fileID: 1830605523}
+  - component: {fileID: 1830605524}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -294,7 +295,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1830605516}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.039405, y: 4.937417, z: -1885.5269}
+  m_LocalPosition: {x: 9.039405, y: 4.937417, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -429,7 +430,13 @@ MonoBehaviour:
   targetLength:
     currentValue: 2.5
   grappleForce:
-    currentValue: 1
+    currentValue: 10
+  grappleMaxForce:
+    currentValue: 20
+  gravityFalloffRadius:
+    currentValue: 2
+  targetSpeed:
+    currentValue: 5
   <targetPos>k__BackingField:
     currentValue: {x: 0, y: 5}
   isGrappled:
@@ -477,7 +484,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 0
+  m_LinearDrag: 0.1
   m_AngularDrag: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
@@ -537,3 +544,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1830605524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1830605516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0bd726d297ab8241b85d7508c64c012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rigid: {fileID: 1830605522}
+  forceAmount: 5

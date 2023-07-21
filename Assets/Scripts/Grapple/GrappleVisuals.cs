@@ -13,7 +13,7 @@ public class GrappleVisuals : MonoBehaviour
     void Start()
     {
         line.positionCount = 2;
-        line.SetPosition(1, grapple.targetPos.Value);
+        line.SetPosition(1, grapple.TargetPos.Value);
 /*
         grapple.targetPos.ValueChanged += (vOld, vNew) => line.SetPosition(1, vNew);*/
     }
@@ -21,6 +21,6 @@ public class GrappleVisuals : MonoBehaviour
     void Update()
     {
         line.SetPosition(0, transform.position);
-        line.SetPosition(1, grapple.targetPos.Value);
+        line.SetPosition(1, grapple.TargetPos.Value);
     }
 }
