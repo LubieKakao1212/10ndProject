@@ -16,8 +16,8 @@ MonoBehaviour:
   gameId: ed7ab2dc-1acb-4ea2-87f3-16122c1b6a4a
   gameVersion: 1
   players: 2
-  gameplayScene: 
-  gameplaySceneAsset: {fileID: 0}
+  gameplayScene: Assets/Scenes/TestingGrounds.unity
+  gameplaySceneAsset: {fileID: 102900000, guid: cebc35996c3dbc04f9a9dc00cee5d3fd, type: 3}
   botsInServer: 1
   useWeb: 0
   legacyMatchmakingClient: 0
@@ -50,4 +50,14 @@ MonoBehaviour:
   testMatchData:
     queueName: 
     regionName: 
-  testPlayers: []
+  testPlayers:
+  - userId: 0
+    isBot: 0
+    botDifficulty: 0
+    gameEngineData: 
+    matchmakerData: []
+  - userId: 1
+    isBot: 0
+    botDifficulty: 0
+    gameEngineData: 
+    matchmakerData: []
