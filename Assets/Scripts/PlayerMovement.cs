@@ -2,22 +2,34 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Elympics;
 
 public class PlayerMovement : MonoBehaviour
 {
-    PlayerControls input = null;
-    private float currentMovementX;
+    [Header("Parameters:")]
+    [SerializeField] private float walkingSpeed = 5.0f;
+	[SerializeField] private float acceleration = 50.0f;
     private Rigidbody2D rb;
 
-    [SerializeField]
-    private float walkingSpeed = 0.5f;
 
     private void Awake ()
     {
         rb = GetComponent<Rigidbody2D>();
-        input = new PlayerControls();
     }
 
+    public void ProcessMovement(float sideMovementValue) //ta funkcja bedzie w przyszlosci dodawac komponent wertykalny przy skakaniu
+    {
+        //Debug.Log("input3 " + sideMovementValue);
+        ApplyMovement(sideMovementValue);
+    }
+
+    public void ApplyMovement(float movementDirection)
+    {
+        Vector2 appliedForce = new Vector2(movementDirection * acceleration, 0);
+        Debug.Log("input4 " + movementDirection);
+        rb.AddForce(appliedForce, ForceMode2D.Force);
+    }
+/*
     private void FixedUpdate()
     {
         //Debug.Log(currentMovementX);
@@ -46,5 +58,5 @@ public class PlayerMovement : MonoBehaviour
         input.Disable();
         input.Player.LeftRight.performed -= OnLeftRightPerformed;
         input.Player.LeftRight.canceled -= OnLeftRightCancelled;
-    }
+    }*/
 }
