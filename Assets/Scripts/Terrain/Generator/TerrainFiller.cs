@@ -1,13 +1,14 @@
 using Elympics;
 using JetBrains.Annotations;
 using MessagePack.Resolvers;
+using Networking;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Terrain.Generator
 {
-    public class TerrainFiller : ElympicsMonoBehaviour, IUpdatable, IInitializable
+    public class TerrainFiller : ElympicsMonoBehaviour, IInitializable
     {
         [SerializeField]
         private TerrainGeneratorBase generator;
@@ -20,19 +21,14 @@ namespace Terrain.Generator
 
         private bool generated;
 
-        public void ElympicsUpdate()
+        public void Generate()
         {
             if (!Elympics.IsServer)
             {
                 return;
             }
-            if (generated)
-            {
-                return;
-            }
-            generated = true;
             
-            terrain.RemeshAll();
+            //terrain.RemeshAll();
 
             generator.SetSeed(Random.Range(1337, 1337 * 8));
 
@@ -47,20 +43,8 @@ namespace Terrain.Generator
 
         public void Initialize()
         {
+            WaitingServerHandler.OnGameReady += Generate;
             generated = false;
         }
-
-        /*private void FixedUpdate() 
-        {
-            if (Elympics.IsServer)
-            {
-                return;
-            }
-            if(generated) {
-                return; 
-            }
-            generated = false;
-            terrain.RemeshAll();
-        }*/
     }
 }

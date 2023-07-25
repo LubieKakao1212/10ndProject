@@ -1,4 +1,5 @@
 #define DEBUG_INFO
+using Elympics;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,7 +8,7 @@ using Util;
 
 namespace Terrain
 {
-    public class TerrainManager : MonoBehaviour
+    public class TerrainManager : MonoBehaviour, IInitializable
     {
         //Hidden for now
         protected static TerrainManager Instance { get; private set; }
@@ -46,8 +47,7 @@ namespace Terrain
         public void SilentModify(Vector2Int pos, float value)
         {
             grid[pos] = PrepareValue(value);
-            var chunk = new Vector2Int(pos.x / chunkSize.x, pos.y / chunkSize.y);
-            dirtyChunks.Add(chunk);
+            MarkDirtyAt(pos);
         }
 
         /// <summary>
@@ -60,13 +60,17 @@ namespace Terrain
 
             grid[pos] = PrepareValue(v);
 
-            var chunk = new Vector2Int(pos.x / chunkSize.x, pos.y / chunkSize.y);
-            dirtyChunks.Add(chunk);
+            MarkDirtyAt(pos);
         }
 
         internal void SilentSetValue(int idx, float value)
         {
+            if (Mathf.Abs(grid[idx] - value) < (1f / (1 << bitsPerCell)))
+            {
+                return;
+            }
             grid[idx] = value;
+            MarkDirtyAt(grid.IndexToPos(idx));
         }
 
         internal float GetValue(int index)
@@ -74,7 +78,7 @@ namespace Terrain
             return grid[index];
         }
 
-        private void Awake()
+        public void Initialize()
         {
             Assert.IsNull(Instance, $"Dilicate Terrain manager {{{this}}} {{{Instance}}}");
             Instance = this;
@@ -138,6 +142,24 @@ namespace Terrain
         {
             var scale = (1 << (bitsPerCell - 1));
             return Mathf.Floor(Mathf.Clamp(value, -1f, 0.999f) * scale) / scale;
+        }
+
+        private void MarkDirtyAt(Vector2Int gridPos)
+        {
+            var c00 = ToChunk(gridPos);
+            var c01 = ToChunk(gridPos + Vector2Int.up);
+            var c11 = ToChunk(gridPos + Vector2Int.one);
+            var c10 = ToChunk(gridPos + Vector2Int.right);
+
+            dirtyChunks.Add(c00);
+            dirtyChunks.Add(c01);
+            dirtyChunks.Add(c11);
+            dirtyChunks.Add(c10);
+        }
+
+        private Vector2Int ToChunk(Vector2Int gridPos)
+        {
+            return new Vector2Int(gridPos.x / chunkSize.x, gridPos.y / chunkSize.y);
         }
 
         public bool IsInBounds(Vector2Int cell)

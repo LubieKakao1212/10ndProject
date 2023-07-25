@@ -40,11 +40,11 @@ namespace Networking
 
         public void OnSynchronized(TimeSynchronizationData data) 
         {
-            if (!terrainInitialized)
+            /*if (!terrainInitialized)
             {
-                //terrainSync.ReadTerrain();
+                terrainSync.ReadTerrain();
                 terrainInitialized = true;
-            } 
+            } */
         }
 
         /// <summary>

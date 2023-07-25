@@ -98,7 +98,7 @@ namespace Terrain
             }
 
             //Probably needs to be moved to Update or something
-            terrainManager.RemeshAll();
+            terrainManager.RemeshChanges();
         }
     }
 }

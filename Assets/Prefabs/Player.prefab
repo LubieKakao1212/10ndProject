@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 1217685549766823409}
   - component: {fileID: 1896810219076228295}
   - component: {fileID: 1371787591382277206}
+  - component: {fileID: 260088454253127907}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -116,7 +117,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3023711503847239200}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -142,7 +143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forceNetworkId: 0
-  networkId: 3
+  networkId: 16
   predictableFor:
     playerIndex: 0
   isUpdatableForNonOwners: 0
@@ -198,7 +199,7 @@ MonoBehaviour:
     synchronizationEnabled: 0
     tolerance: 0.01
   isKinematicConfig:
-    synchronizationEnabled: 0
+    synchronizationEnabled: 1
     tolerance: 0
 --- !u!114 &1237861145803284230
 MonoBehaviour:
@@ -256,3 +257,16 @@ MonoBehaviour:
   acceleration: 50
   jumpForce: 20
   maxJumps: 2
+--- !u!114 &260088454253127907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3023711503847239200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aed4577322cafd6419fcf6b3705f9dfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rigid: {fileID: 3023711503847239204}
