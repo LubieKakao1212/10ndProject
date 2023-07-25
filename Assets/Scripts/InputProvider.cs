@@ -9,13 +9,16 @@ public class InputProvider : MonoBehaviour
     PlayerControls input = null;
     private float currentMovementX;
     public float Movement => currentMovementX;
+    public bool Jump { get; set; }
 
     private void Awake ()
     {
         input = new PlayerControls();
         input.Enable();
-        input.Player.LeftRight.performed += (ctx) => currentMovementX = ctx.ReadValue<float>();;
+        input.Player.LeftRight.performed += (ctx) => currentMovementX = ctx.ReadValue<float>();
         input.Player.LeftRight.canceled += (ctx) => currentMovementX = 0;
+
+        input.Player.Jump.started += (ctx) => Jump = true; //NOTE: jesli kiepsko dziala zamienic started na cos innego
     }
 
     private void Update()
