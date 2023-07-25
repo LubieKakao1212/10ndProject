@@ -324,10 +324,6 @@ PrefabInstance:
       propertyPath: playerId
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1371787591382277206, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: acceleration
-      value: 50
-      objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239200, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_Name
       value: Player (1)
@@ -732,10 +728,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1371787591382277206, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: acceleration
-      value: 50
-      objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239200, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_Name
       value: Player
