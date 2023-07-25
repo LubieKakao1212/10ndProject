@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Unity.Jobs;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Util.Network;
+using Networking;
 
 namespace Terrain
 {
@@ -68,7 +68,7 @@ namespace Terrain
             terrain.SubmitChanges();
         }
 
-        private void ReadTerrain()
+        internal void ReadTerrain()
         {
             if (Elympics.IsServer)
             {

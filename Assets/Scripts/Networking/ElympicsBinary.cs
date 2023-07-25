@@ -2,7 +2,7 @@ using Elympics;
 using System;
 using System.IO;
 
-namespace Util.Network
+namespace Networking
 {
     /// <summary>
     /// Do not use <see cref"ElympicsVar{T}.Value"/> on an instance of this class

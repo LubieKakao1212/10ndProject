@@ -14,6 +14,8 @@ namespace Terrain
 
         public int CellCount => terrainSize.x * terrainSize.y;
 
+        public RectInt Bounds => grid.Bounds;
+
         private FiniteGrid<float> grid;
 
         [SerializeField]
@@ -104,7 +106,10 @@ namespace Terrain
 
             foreach (var c in dirtyChunks)
             {
-                chunks[c].Remesh(grid, new RectInt(c * chunkSize, chunkSize1));
+                if (chunks.TryGetValue(c, out var chunk))
+                {
+                    chunk.Remesh(grid, new RectInt(c * chunkSize, chunkSize1));
+                }
             }
             dirtyChunks.Clear();
 
