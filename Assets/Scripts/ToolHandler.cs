@@ -10,7 +10,7 @@ public class ToolHandler : ElympicsMonoBehaviour, IInitializable, IUpdatable
 	[SerializeField] private PlayerData playerData = null;
 	public PlayerData GetPlayerData => playerData;
 	[SerializeField] private Collider2D playerCollider = null;
-	public Collider2D GetPlayerCollider => playerCollider;
+	public Collider2D GetPlayerCollider => playerCollider; //Mozliwe ze bedzie trzeba zamienic na "playerColliders[]" jak przybedzie colliderow
 	public Transform barrel = null;
 
 
@@ -46,6 +46,15 @@ public class ToolHandler : ElympicsMonoBehaviour, IInitializable, IUpdatable
 		{
 			tool.PrimaryAction(this, target);
 			currentTimeBetweenShots.Value = 0.0f;
+		}
+	}
+
+	public void ExecuteSecondaryAction(Vector2 target)
+	{
+		if(IsReady)//<- wymagany dodatkowy warunek
+		{
+			tool.SecondaryAction(this, target);
+			currentTimeBetweenShots.Value = 0.0f;// <- Lubiekakao dodaj cooldowny
 		}
 	}
 

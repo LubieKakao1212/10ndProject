@@ -19,4 +19,16 @@ public class Tool : ScriptableObject
         }
         primary.Execute(handler, target);
     }
+
+    public void SecondaryAction (ToolHandler handler, Vector2 target)
+    {
+        //Debug.Log("test1 " + primary);
+        //Debug.Log("test2 " + secondary);
+        if(!secondary)
+        {
+            Debug.Log("OMGWTFBBQ null Tool, you tool!");
+            return;
+        }
+        secondary.Execute(handler, target);
+    }
 }

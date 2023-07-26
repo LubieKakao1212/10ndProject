@@ -11,7 +11,8 @@ public class InputProvider : MonoBehaviour
     private float currentMovementX;
     public float Movement => currentMovementX;
     public bool Jump { get; set; }
-    public bool Fire { get; set; }
+    public bool Fire1 { get; set; }
+    public bool Fire2 { get; set; }
     public Vector3 mouseGlobalPosition;
 
     private void Awake ()
@@ -33,8 +34,10 @@ public class InputProvider : MonoBehaviour
         };
         input.Player.MousePosition.canceled += (ctx) => mouseGlobalPosition = Vector3.zero;
 
-        input.Player.PrimaryFire.performed += (ctx) => Fire = true;  //NOTE: do broni semi-auto mozna pogrzebac w inpucie, na razie wszystko jest full-auto
-        input.Player.PrimaryFire.canceled += (ctx) => Fire = false;
+        input.Player.PrimaryFire.performed += (ctx) => Fire1 = true;  //NOTE: do broni semi-auto mozna pogrzebac w inpucie, na razie wszystko jest full-auto
+        input.Player.PrimaryFire.canceled += (ctx) => Fire1 = false;
+        input.Player.SecondaryFire.performed += (ctx) => Fire2 = true;
+        input.Player.SecondaryFire.canceled += (ctx) => Fire2 = false;
     }
 
     private void Update()

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c49c7d89c2f4e2478b13bd8bdcb068a, type: 3}
   m_Name: AR_Grenade
   m_EditorClassIdentifier: 
-  projectilePrefab: {fileID: 0}
-  launchForce: 5
+  projectilePrefab: {fileID: 3584192648176088309, guid: 450b76c4958a5d240a9a0a521d24dd47, type: 3}
+  launchForce: 1

@@ -13,14 +13,14 @@ public class ProjectileAction : ToolAction
         Vector2 dir = new Vector2();
         Vector2 origin = handler.transform.position;
         dir = target - origin;
-        var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, ElympicsPlayer.All);//ElympicsPlayer.FromIndex(handler.GetPlayerData.PlayerId));
+        var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, ElympicsPlayer.FromIndex(handler.GetPlayerData.PlayerId));
         // ^^^ ummm... nie mam pojecia czemu to dziala
         projectile.transform.position = handler.barrel.position;
         projectile.transform.rotation = handler.barrel.rotation;
-        
+
+        Physics2D.IgnoreCollision(handler.GetPlayerCollider, projectile.GetComponent<Collider2D>());
         Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
         rb.isKinematic = false;
         rb.AddForce(dir * launchForce, ForceMode2D.Impulse);
-        Physics2D.IgnoreCollision(handler.GetPlayerCollider, projectile.GetComponent<Collider2D>());
     }
 }
