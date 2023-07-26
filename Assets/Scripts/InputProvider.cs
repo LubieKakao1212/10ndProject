@@ -17,6 +17,7 @@ public class InputProvider : MonoBehaviour
 
     private void Awake ()
     {
+        cameraReference = cameraReference == null ? Camera.main : cameraReference;
         input = new PlayerControls();
         input.Enable();
         input.Player.LeftRight.performed += (ctx) => currentMovementX = ctx.ReadValue<float>();

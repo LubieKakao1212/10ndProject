@@ -65,11 +65,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239209, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: networkId
-      value: 1
+      value: 21
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239209, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: forceNetworkId
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4343521103973964055, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: IsDead.currentValue
