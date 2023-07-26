@@ -145,7 +145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forceNetworkId: 0
-  networkId: 3
+  networkId: 16
   predictableFor:
     playerIndex: 0
   isUpdatableForNonOwners: 0
@@ -201,7 +201,7 @@ MonoBehaviour:
     synchronizationEnabled: 0
     tolerance: 0.01
   isKinematicConfig:
-    synchronizationEnabled: 0
+    synchronizationEnabled: 1
     tolerance: 0
 --- !u!114 &1237861145803284230
 MonoBehaviour:

@@ -17,4 +17,4 @@ MonoBehaviour:
   elympicsGameServersEndpoint: https://gs.elympics.cc
   currentGame: 0
   availableGames:
-  - {fileID: 11400000, guid: fdef5b3f0d15ebd498c209a7fbb60632, type: 2}
+  - {fileID: 11400000, guid: 2281ae33b1f60094bb00c7e2b7240581, type: 2}

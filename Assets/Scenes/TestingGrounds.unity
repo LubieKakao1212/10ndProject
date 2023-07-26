@@ -334,7 +334,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7529846740173844775, guid: f96262bc694c229408688203398b88ed, type: 3}
       propertyPath: m_RootOrder
-      value: 7
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7529846740173844775, guid: f96262bc694c229408688203398b88ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -399,7 +399,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239205, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_RootOrder
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239205, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_LocalPosition.x
@@ -717,7 +717,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1680409668
 GameObject:
@@ -868,24 +868,20 @@ Transform:
   m_Father: {fileID: 263653610}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &3023711504020738003
+--- !u!1001 &2095890509
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1217685549766823409, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: cameraReference
-      value: 
-      objectReference: {fileID: 1680409670}
     - target: {fileID: 3023711503847239200, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239205, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239205, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_LocalPosition.x
@@ -927,33 +923,5 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3023711503847239209, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: networkId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3023711503847239209, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: forceNetworkId
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4343521103973964055, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: IsDead.currentValue
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4343521103973964055, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: respawnPoints.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4343521103973964055, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: respawnPoints.Array.data[0]
-      value: 
-      objectReference: {fileID: 399363955}
-    - target: {fileID: 4343521103973964055, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: respawnPoints.Array.data[1]
-      value: 
-      objectReference: {fileID: 2073997355}
-    - target: {fileID: 4343521103973964055, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-      propertyPath: respawnPoints.Array.data[2]
-      value: 
-      objectReference: {fileID: 957919549}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
