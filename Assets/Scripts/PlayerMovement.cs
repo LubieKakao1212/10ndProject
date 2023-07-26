@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private byte maxJumps = 2;
     private byte remainingJumps; //WIP
     private Rigidbody2D rb;
+    [SerializeField] private Transform heldItemPivot = null;
 
 
     private void Awake ()
@@ -22,8 +23,9 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    public void ProcessMovement(float sideMovementValue, bool jump) //ta funkcja bedzie w przyszlosci dodawac komponent wertykalny przy skakaniu
+    public void ProcessMovement(float sideMovementValue, bool jump, Vector3 mousePos) //ta funkcja bedzie w przyszlosci dodawac komponent wertykalny przy skakaniu
     {
+        heldItemPivot.right = mousePos - heldItemPivot.position;
         //Debug.Log("input3 " + sideMovementValue);
         if(jump)
         {

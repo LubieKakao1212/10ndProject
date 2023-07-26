@@ -7,18 +7,28 @@ public class ToolHandler : ElympicsMonoBehaviour, IInitializable, IUpdatable
 {
     //[SerializeField] protected float fireRate = 60.0f;
     [SerializeField] private Sprite weaponSprite = null;
+	[SerializeField] private PlayerData playerData = null;
+	public PlayerData GetPlayerData => playerData;
+	[SerializeField] private Collider2D playerCollider = null;
+	public Collider2D GetPlayerCollider => playerCollider;
+	public Transform barrel = null;
+
 
     public ElympicsFloat currentTimeBetweenShots = new ElympicsFloat();
     protected float timeBetweenShots = 0.0f;
 	public float TimeBetweenShoots => timeBetweenShots;
 
-	protected bool IsReady => currentTimeBetweenShots >= timeBetweenShots;
+	protected bool IsReady => currentTimeBetweenShots.Value >= timeBetweenShots;
     //public GameObject Owner => this.transform.root.gameObject;
 	public Tool tool;
+
+	//public Vector2 AimDirection { get; set; }//kierunek w ktorym celuje (wektor od transform.position do kursora)
     
     public void Initialize()
 	{
-		CalculateTimeBetweenShoots();
+		CalculateTimeBetweenShoots(tool ? tool.fireRate : 0);
+		if(!playerData)
+			playerData = GetComponent<PlayerData>();
 	}
 
 	public void CalculateTimeBetweenShoots(float fireRate = 0)
@@ -29,11 +39,12 @@ public class ToolHandler : ElympicsMonoBehaviour, IInitializable, IUpdatable
 			timeBetweenShots = 0.0f;
 	}
 
-	public void ExecutePrimaryAction()
+	public void ExecutePrimaryAction(Vector2 target)
 	{
+		//Debug.Log("Firing main cannon");
 		if(IsReady)
 		{
-			//PrimaryAction();
+			tool.PrimaryAction(this, target);
 			currentTimeBetweenShots.Value = 0.0f;
 		}
 	}

@@ -5,10 +5,8 @@ using UnityEngine;
 [CreateAssetMenu]
 public abstract class ToolAction : ScriptableObject
 {
-    public void Execute(ToolHandler handler)
-    {
-        Action();
-    }
+    //public float alpha;
+    public abstract void Execute(ToolHandler handler, Vector2 target);
 
-    protected abstract void Action();
+    //protected abstract void Action();
 }
