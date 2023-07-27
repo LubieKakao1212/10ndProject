@@ -68,7 +68,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 0.94
   m_LinearDrag: 0.01
   m_AngularDrag: 0.05
   m_GravityScale: 1
@@ -121,7 +121,9 @@ MonoBehaviour:
   lifeTime: 10
   fuse: 1.5
   explosionRadius: 4
+  terrainDamageRadiusScale: 1.1
   damage: 75
+  explosionVisuals: {fileID: 0}
 --- !u!114 &-8162904861527239182
 MonoBehaviour:
   m_ObjectHideFlags: 0
