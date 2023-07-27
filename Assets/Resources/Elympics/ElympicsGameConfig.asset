@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameName: 10nd Game
   gameId: ed7ab2dc-1acb-4ea2-87f3-16122c1b6a4a
-  gameVersion: 6.3
+  gameVersion: 7.1.0
   players: 2
   gameplayScene: Assets/Scenes/GameScene.unity
   gameplaySceneAsset: {fileID: 102900000, guid: 2e75fa0eb969a234799aee6485313d5a, type: 3}

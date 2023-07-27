@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Elympics;
+using Terrain;
 
 public class Projectile : ElympicsMonoBehaviour, IUpdatable, IInitializable
 {
@@ -11,7 +12,12 @@ public class Projectile : ElympicsMonoBehaviour, IUpdatable, IInitializable
     private ElympicsBool isReadyToDetonate = new ElympicsBool(false);
 
     [SerializeField] private float explosionRadius = 1.0f;
+    [SerializeField] private float terrainDamageRadiusScale = 1.1f;
     [SerializeField] private float damage = 75.0f;
+    
+    [SerializeField]
+    private GameObject explosionVisuals;
+
     private bool isFuseLit = false;
     public void Initialize()
 	{
@@ -41,12 +47,20 @@ public class Projectile : ElympicsMonoBehaviour, IUpdatable, IInitializable
             Debug.Log(resoult.name);
             if(resoult.tag == "Player")
             {
-                if(resoult.transform.TryGetComponent<HealthManager>(out HealthManager healthManager))
+                if(resoult.transform.TryGetComponent(out HealthManager healthManager))
                 {
                     healthManager.ChangeHealth(-damage);
                 }
             }
         }
+
+        if (Elympics.IsServer)
+        {
+            TerrainManager.Instance.SilentModifyCircle(transform.position, explosionRadius * terrainDamageRadiusScale, -2f, falloffType: Util.FalloffType.Quintic);
+            TerrainManager.Instance.Dirtify();
+        }
+
+
         ElympicsDestroy(this.gameObject);
     }
 

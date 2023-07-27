@@ -35,7 +35,7 @@ namespace Spawning
         {
             foreach (var m in respawnTimers)
             {
-                m.Forward(Elympics.TicksPerSecond);
+                m.Forward(Elympics.TickDuration);
             }
             respawnTimers.ExceptWith(machinesToRemove);
             machinesToRemove.Clear();

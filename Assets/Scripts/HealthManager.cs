@@ -12,42 +12,49 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
     public ElympicsBool IsDead { get; protected set; } = new ElympicsBool(false);
     private float currentHealth;
 
-    //public event Action OnDeath;
+    public event Action OnLocalDeath;
 
     public void Initialize()
     {
         currentHealth = maxHealth;
         IsDead.ValueChanged += (vOld, vNew) => 
         {
-            /*if (vNew)
+            if (vNew)
             {
-                Die();
+                //Die();
             }
             else
             {
                 //Nothing
-            }*/
+            }
         };
     }
 
-    /*private void Die()
+    private void Die()
     {
-        OnDeath?.Invoke();
-    }*/
+        IsDead.Value = true;
+        OnLocalDeath?.Invoke();
+    }
 
     public void ChangeHealth(float value)
     {
+        if (!Elympics.IsServer)
+        {
+            Debug.Log("Client Health change");
+            return;
+        }
         currentHealth += value;
         if(currentHealth <= 0)
         {
-            IsDead.Value = true;
+            Die();
             //wylacz widocznosc czy cos
         }
     }
 
     public void ResetHealth()
     {
-        this.currentHealth = maxHealth;
+        currentHealth = maxHealth;
+        IsDead.Value = false;
     }
 
     public void ElympicsUpdate()

@@ -16,24 +16,30 @@ namespace Spawning
         [SerializeField]
         private GameObject visualsRoot;
 
-        private void Start()
+        private void Awake()
         {
             healthManager.IsDead.ValueChanged += (vOld, vNew) =>
             {
-                if (vOld != vNew)
+                if (Elympics.IsClient)
                 {
-                    if (vNew)
+                    if (vOld != vNew)
                     {
-                        OnDeath();
-                    }else
-                    {
-                        if (Elympics.IsClient)
+                        if (vNew)
+                        {
+                            Despawn();
+                        }
+                        else
                         {
                             SetSystemsState(true);
                         }
                     }
                 }
             };
+
+            if (Elympics.IsServer)
+            {
+                healthManager.OnLocalDeath += OnDeath;
+            }
         }
 
         private void OnDeath()
@@ -57,11 +63,12 @@ namespace Spawning
 
         private void SetSystemsState(bool state)
         {
-            foreach (var system in systemsToDisable)
+            gameObject.SetActive(state);
+            /*foreach (var system in systemsToDisable)
             {
                 system.enabled = state;
             }
-            visualsRoot.SetActive(state);
+            visualsRoot.SetActive(state);*/
         }
     }
 }

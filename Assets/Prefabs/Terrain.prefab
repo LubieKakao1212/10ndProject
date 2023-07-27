@@ -92,6 +92,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6c0b2021e9803f4c8d3519ac27461e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sync: {fileID: 8655246275506316363}
   terrainSize: {x: 129, y: 129}
   chunkSize: {x: 32, y: 32}
   chunkPrefab: {fileID: 1250884011690574917, guid: b9fa1c0dff84acf42ab876543e68cd4a, type: 3}

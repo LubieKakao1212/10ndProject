@@ -10,14 +10,19 @@ namespace Terrain
 {
     public class TerrainManager : MonoBehaviour, IInitializable
     {
+        //Not anymore
         //Hidden for now
-        protected static TerrainManager Instance { get; private set; }
+        public static TerrainManager Instance { get; private set; }
 
         public int CellCount => terrainSize.x * terrainSize.y;
 
         public RectInt Bounds => grid.Bounds;
 
         private FiniteGrid<float> grid;
+
+        // I don't want this here...
+        [SerializeField]
+        private TerrainSync sync;
 
         [SerializeField]
         private Vector2Int terrainSize;
@@ -120,6 +125,12 @@ namespace Terrain
 #if DEBUG_INFO
             Debug.Log($"Map Remesh finished in {timer.Elapsed}");
 #endif
+        }
+
+        public void Dirtify()
+        {
+            sync.WriteTerrain();
+            RemeshChanges();
         }
 
         internal void RemeshAll()
