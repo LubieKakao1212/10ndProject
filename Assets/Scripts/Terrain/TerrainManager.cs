@@ -1,4 +1,4 @@
-#define DEBUG_INFO
+//#define DEBUG_INFO
 using Elympics;
 using System.Collections.Generic;
 using System.Linq;

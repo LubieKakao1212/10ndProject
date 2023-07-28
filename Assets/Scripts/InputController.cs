@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Elympics;
+using Tool;
 
 [RequireComponent(typeof(InputProvider))]
 public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializable, IUpdatable
@@ -40,22 +41,20 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
     	playerMovement.ProcessMovement(sideMovementValue, jump, mousePos);// <- NOTE: nie przekazujemy fire (jeszcze).
         if (fire1 || fire2)
         {
-            Vector2 v2mousePos = new Vector2(); //nie chce dzialac bez tej linijki (i dunno why. Machine spirits demand it, I guess.)
-            v2mousePos = mousePos;
-            //Debug.Log(v2mousePos);
             if(fire1)
             {
-                toolHandler.ExecutePrimaryAction(v2mousePos);
+                toolHandler.ExecutePrimaryAction(mousePos); // Vector3 ma implicit na Vector2
             }
             else //fire2
             {
-                toolHandler.ExecuteSecondaryAction(v2mousePos);
+                toolHandler.ExecuteSecondaryAction(mousePos);
             }
         }
         //resetowanie "jednorazowych akcji", nie mam pojecia czy to na cos w ogole potrzebne
         if(jump)
         {
             inputProvider.Jump = false;
+            //Why set local
             jump = false;
         }
 	}
@@ -83,9 +82,6 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
         inputWriter.Write(inputProvider.Fire2);
         inputWriter.Write(inputProvider.mouseGlobalPosition.x);
         inputWriter.Write(inputProvider.mouseGlobalPosition.y);
-
-        //Reset povider state
-        inputProvider.Jump = false;
     }
 
 }

@@ -5,14 +5,15 @@ using UnityEngine;
 
 public class PlayerWaiter : MonoBehaviour
 {
-    [SerializeField]
-    private Rigidbody2D rigid;
+    //[SerializeField]
+    //private Rigidbody2D rigid;
 
     private void Awake()
     {
         WaitingServerHandler.OnGameReady += () =>
         {
-            rigid.isKinematic = false;
+            gameObject.SetActive(true);
         };
+        gameObject.SetActive(false);
     }
 }
