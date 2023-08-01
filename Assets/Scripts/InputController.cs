@@ -38,7 +38,8 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
 
     private void ProcessMovement(float sideMovementValue, bool jump, bool fire1, bool fire2, Vector3 mousePos)
 	{
-    	playerMovement.ProcessMovement(sideMovementValue, jump, mousePos);// <- NOTE: nie przekazujemy fire (jeszcze).
+    	playerMovement.ProcessMovement(sideMovementValue, jump);// <- NOTE: nie przekazujemy fire (jeszcze).
+        toolHandler.HeldItemDir = mousePos - HeldItemPivot.position;
         if (fire1 || fire2)
         {
             if(fire1)

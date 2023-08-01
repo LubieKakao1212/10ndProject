@@ -17,7 +17,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239204, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_BodyType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239205, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_RootOrder
@@ -93,11 +93,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
---- !u!50 &4893501350563839059 stripped
-Rigidbody2D:
-  m_CorrespondingSourceObject: {fileID: 3023711503847239204, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
-  m_PrefabInstance: {fileID: 7646923165197914743}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4893501350563839063 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3023711503847239200, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
@@ -115,4 +110,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed4577322cafd6419fcf6b3705f9dfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rigid: {fileID: 4893501350563839059}

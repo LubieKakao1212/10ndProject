@@ -297,7 +297,7 @@ MonoBehaviour:
   acceleration: 50
   jumpForce: 20
   maxJumps: 2
-  heldItemPivot: {fileID: 2192196245082266372}
+  rb: {fileID: 3023711503847239204}
 --- !u!114 &8257903684303411815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,10 +312,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSprite: {fileID: 0}
   playerData: {fileID: 1237861145803284230}
+  healthManager: {fileID: 4343521103973964055}
   playerCollider: {fileID: 3023711503847239207}
   barrel: {fileID: 8191282979017548205}
   currentTimeBetweenShots:
     currentValue: 0
+  gun_angle:
+    currentValue: 0
+  heldItemPivot: {fileID: 2192196245082266372}
+  HeldItemDir: {x: 0, y: 0}
   tool: {fileID: 11400000, guid: 25173d08b5fd24c4499bc766d3ec9f27, type: 2}
 --- !u!114 &4343521103973964055
 MonoBehaviour:

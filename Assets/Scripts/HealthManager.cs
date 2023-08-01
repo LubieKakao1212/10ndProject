@@ -17,7 +17,7 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
     public void Initialize()
     {
         currentHealth = maxHealth;
-        IsDead.ValueChanged += (vOld, vNew) => 
+        /*IsDead.ValueChanged += (vOld, vNew) => 
         {
             if (vNew)
             {
@@ -27,7 +27,7 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
             {
                 //Nothing
             }
-        };
+        };*/
     }
 
     private void Die()

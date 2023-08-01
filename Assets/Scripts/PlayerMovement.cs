@@ -13,19 +13,23 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce = 50.0f;
     [SerializeField] private byte maxJumps = 2;
     private byte remainingJumps; //WIP
-    private Rigidbody2D rb;
-    [SerializeField] private Transform heldItemPivot = null;
+    [SerializeField] private Rigidbody2D rb;
 
 
     private void Awake ()
     {
         remainingJumps = maxJumps;
-        rb = GetComponent<Rigidbody2D>();
+        Debug.Log("Bro do you even Awake!?");
+        //rb = GetComponent<Rigidbody2D>();
     }
 
-    public void ProcessMovement(float sideMovementValue, bool jump, Vector3 mousePos) //ta funkcja bedzie w przyszlosci dodawac komponent wertykalny przy skakaniu
+    public void ProcessMovement(float sideMovementValue, bool jump) //ta funkcja bedzie w przyszlosci dodawac komponent wertykalny przy skakaniu
     {
-        heldItemPivot.right = mousePos - heldItemPivot.position;
+        if(!gameObject.activeInHierarchy)
+        {
+            return;
+        }
+        //heldItemPivot.right = mousePos - heldItemPivot.position;
         //Debug.Log("input3 " + sideMovementValue);
         if(jump)
         {
@@ -56,6 +60,7 @@ public class PlayerMovement : MonoBehaviour
     private float CalculateForce(float movementDirection)
     {
         var targetVelocity = movementDirection * walkingSpeed;
+        Debug.Log(gameObject.name);
         var speedDelta = (targetVelocity - rb.velocity.x);
         var s = Mathf.Sign(speedDelta);
         //Prevents deceleration when both directions are the same and |target| velocity is less than |currentVelocity| 
