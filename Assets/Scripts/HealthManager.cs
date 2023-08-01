@@ -7,6 +7,7 @@ using System;
 public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
 {
     [SerializeField] private float maxHealth = 100.0f;
+    //[SerializeField] private HUDController hUDController = null;
     //public List<Transform> respawnPoints = new List<Transform>();
     
     public ElympicsBool IsDead { get; protected set; } = new ElympicsBool(false);
@@ -40,7 +41,11 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
     {
         if (!Elympics.IsServer)
         {
-            Debug.Log("Client Health change");
+            Debug.Log("Client Health change " + gameObject.name);
+            if(IsPredictableForMe)
+            {
+                HUDController.HUD.displayHealth(currentHealth + value);
+            }
             return;
         }
         currentHealth += value;

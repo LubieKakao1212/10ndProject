@@ -60,7 +60,7 @@ public class PlayerMovement : MonoBehaviour
     private float CalculateForce(float movementDirection)
     {
         var targetVelocity = movementDirection * walkingSpeed;
-        Debug.Log(gameObject.name);
+        //Debug.Log(gameObject.name);
         var speedDelta = (targetVelocity - rb.velocity.x);
         var s = Mathf.Sign(speedDelta);
         //Prevents deceleration when both directions are the same and |target| velocity is less than |currentVelocity| 
