@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05985565cac672349a15f8786c09c9a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  generator: {fileID: 11400000, guid: 292840c36cd72d44f9c8d061ab2a7ca2, type: 2}
+  generator: {fileID: 11400000, guid: 4de9208c2ce02f9428fd83a562e843ca, type: 2}
   terrain: {fileID: 6235421648284623643}
   sync: {fileID: 8655246275506316363}
 --- !u!114 &357659944509251259
@@ -139,7 +139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forceNetworkId: 0
-  networkId: 9
+  networkId: 19
   predictableFor:
     playerIndex: -2
   isUpdatableForNonOwners: 0

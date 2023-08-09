@@ -37,6 +37,7 @@ namespace Terrain
             var mesh = new Mesh();
             mesh.SetVertices(res.verticies);
             mesh.SetTriangles(res.indicies, 0);
+            mesh.SetUVs(0, res.uvAndScalars);
 
             GetComponent<MeshFilter>().mesh = mesh;
 

@@ -21,6 +21,7 @@ namespace Terrain.Generator
 
         private bool generated;
 
+        [ContextMenu("Regenerate")]
         public void Generate()
         {
             if (!Elympics.IsServer)
@@ -43,7 +44,8 @@ namespace Terrain.Generator
 
         public void Initialize()
         {
-            WaitingServerHandler.OnGameReady += Generate;
+            //WaitingServerHandler.OnGameReady += Generate;
+            Generate();
             generated = false;
         }
     }

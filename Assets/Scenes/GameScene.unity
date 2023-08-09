@@ -662,15 +662,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: chunkSize.y
-      value: 16
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: terrainSize.x
-      value: 65
+      value: 129
       objectReference: {fileID: 0}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: terrainSize.y
-      value: 33
+      value: 24
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
