@@ -15,7 +15,10 @@ MonoBehaviour:
   parabola1: {x: 39.9, y: 23, z: 128}
   parabola2: {x: 96.1, y: 20.8, z: 57.4}
   smoothness: 8
-  falloff: 0.0625
-  noiseF: 0.03125
-  noiseS: 0
-  noiseO: 0
+  falloff: 1
+  twinNoiseBias: 0.864
+  noiseF: 0.0625
+  noiseS: 1
+  noiseY: 0.1
+  noiseO: 1
+  noiseH: 0.89
