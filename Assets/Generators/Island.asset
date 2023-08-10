@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08e76c5e45e0b564eb8852afc81f36f0, type: 3}
   m_Name: Island
   m_EditorClassIdentifier: 
-  parabola1: {x: 37.2, y: 23, z: 64}
+  parabola1: {x: 39.9, y: 23, z: 128}
   parabola2: {x: 96.1, y: 20.8, z: 57.4}
   smoothness: 8
   falloff: 0.0625
+  noiseF: 0.03125
+  noiseS: 0
+  noiseO: 0

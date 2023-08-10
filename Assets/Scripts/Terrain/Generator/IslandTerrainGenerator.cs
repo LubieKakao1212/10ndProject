@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using static UnityEngine.Mathf;
 
@@ -18,6 +19,21 @@ namespace Terrain.Generator
         [SerializeField]
         private float falloff = 1f / 16f;
 
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float twinNoiseBias;
+
+        [SerializeField]
+        private float noiseF;
+        [SerializeField]
+        private float noiseS;
+        [SerializeField]
+        private float noiseY;
+        [SerializeField]
+        private float noiseO;
+        [SerializeField]
+        private float noiseH = 0.5f;
+
         public override float GetValueAt(Vector2Int pos)
         {
             var posF = (Vector2)pos;
@@ -31,8 +47,10 @@ namespace Terrain.Generator
                 ParabolaSDF(p1, 1f / parabola1.z),
                 ParabolaSDF(p2, 1f / parabola2.z),
                 smoothness);
+
+            var nois = noise.snoise(new float2(posF.x * noiseF, noiseH)) * noiseS - posF.y * noiseY + noiseO;
             
-            return twin * falloff * -1f;
+            return (twin * (1f - twinNoiseBias) * -1f + nois * twinNoiseBias) * falloff;
         }
 
         private static float ParabolaSDFInacurate(Vector2 pos, float a)
