@@ -235,6 +235,12 @@ namespace Util.MarchingSquares
              * 0\###\3 6     2
              * | \###| |     |
              * *--5--4 5--4--3
+             * 
+             * 5--0--* 7--0--1
+             * |###\ | |     |
+             * 4\###\1 6     2
+             * | \###| |     |
+             * *--3--2 5--4--3
              */
             var builder1010 = new Pattern.Builder()
                 .AddVertex(6) // 0 Left
@@ -243,8 +249,8 @@ namespace Util.MarchingSquares
                 .AddVertex(2) // 3 Right
                 .AddVertex(3) // 4 Bottom Right
                 .AddVertex(4) // 5 Bottom;
-                .AddTriangle(0, 1, 2)
-                .AddTriangle(3, 4, 5);
+                .AddTriangle(4, 5, 0)
+                .AddTriangle(1, 2, 3);
             patterns.Add(0b1010, new DualPatternProvider(
                 builder1010
                 .Copy()
@@ -252,12 +258,12 @@ namespace Util.MarchingSquares
                 .AddEdge(CardinalDirection.Right, CardinalDirection.Bottom)
                 .Build(),
                 builder1010
-                .AddTriangle(0, 2, 5)
-                .AddTriangle(3, 5, 2)
+                .AddTriangle(4, 0, 3)
+                .AddTriangle(1, 3, 0)
                 .AddEdge(CardinalDirection.Left, CardinalDirection.Bottom)
                 .AddEdge(CardinalDirection.Right, CardinalDirection.Top)
                 .Build()
-                ));
+                )) ;
 
             /*
              * ##
@@ -468,11 +474,11 @@ namespace Util.MarchingSquares
             {
                 edgeOut = edge == null ? null : new Edge()
                 {
-                    p1 = verts[edge1.Value.p1.Item1],
-                    p1Side = edge1.Value.p1.Item2,
+                    p1 = verts[edge.Value.p1.Item1],
+                    p1Side = edge.Value.p1.Item2,
 
-                    p2 = verts[edge1.Value.p2.Item1],
-                    p2Side = edge1.Value.p2.Item2
+                    p2 = verts[edge.Value.p2.Item1],
+                    p2Side = edge.Value.p2.Item2
                 };
             }
 

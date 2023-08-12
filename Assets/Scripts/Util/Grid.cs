@@ -44,5 +44,10 @@ namespace Util
         {
             return size.x * pos.y + pos.x;
         }
+
+        public Vector2Int IndexToPos(int idx)
+        {
+            return new Vector2Int(idx % size.x, idx / size.x);
+        }
     }
 }

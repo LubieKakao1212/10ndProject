@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: ElympicsGameConfig
   m_EditorClassIdentifier: 
   gameName: 10nd Game
-  gameId: fe9b83a9-7d50-4299-859a-93fd313f420b
-  gameVersion: 1
+  gameId: ed7ab2dc-1acb-4ea2-87f3-16122c1b6a4a
+  gameVersion: 1M
   players: 2
-  gameplayScene: Assets/Scenes/SampleScene.unity
-  gameplaySceneAsset: {fileID: 102900000, guid: 8c9cfa26abfee488c85f1582747f6a02, type: 3}
+  gameplayScene: Assets/Scenes/GameScene.unity
+  gameplaySceneAsset: {fileID: 102900000, guid: 2e75fa0eb969a234799aee6485313d5a, type: 3}
   botsInServer: 1
   useWeb: 0
   legacyMatchmakingClient: 0
@@ -50,4 +50,14 @@ MonoBehaviour:
   testMatchData:
     queueName: 
     regionName: 
-  testPlayers: []
+  testPlayers:
+  - userId: 0
+    isBot: 0
+    botDifficulty: 0
+    gameEngineData: 
+    matchmakerData: []
+  - userId: 1
+    isBot: 0
+    botDifficulty: 0
+    gameEngineData: 
+    matchmakerData: []
