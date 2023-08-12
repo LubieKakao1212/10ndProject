@@ -26,10 +26,12 @@ namespace Tool.Projectile
 
             if (fuseLeft.Value <= 0f)
             {
-                ElympicsDestroy(gameObject);
+                InvokeDetonation();
             }
 
             displayFuse.Value = Mathf.CeilToInt(fuseLeft.Value);
+
+            base.ElympicsUpdate();
         }
 
         private void OnFuseUpdated(int oldValue, int newValue)
