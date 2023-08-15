@@ -19,8 +19,8 @@ namespace Tool.Action
             //var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, ElympicsPlayer.World);
 
             // ^^^ ummm... nie mam pojecia czemu to dziala
-            projectile.transform.position = handler.barrel.position;
-            projectile.transform.rotation = handler.barrel.rotation;
+            projectile.transform.position = handler.Barrel.position;
+            projectile.transform.rotation = handler.Barrel.rotation;
 
             Physics2D.IgnoreCollision(handler.GetPlayerCollider, projectile.GetComponent<Collider2D>());
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();

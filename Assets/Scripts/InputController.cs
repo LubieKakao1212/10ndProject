@@ -12,16 +12,13 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
     [SerializeField] private PlayerMovement playerMovement = null;
     [SerializeField] private ToolHandler toolHandler = null;
 
-
-    [SerializeField] private Transform HeldItemPivot = null;
-
     public void ElympicsUpdate()
     {
         var sidewaysMovement = 0.0f;
         var jump = false;
         var fire1 = false;
         var fire2 = false;
-        Vector3 mousePos = Vector3.zero;
+        Vector2 mousePos = Vector2.zero;
 
         if (ElympicsBehaviour.TryGetInput(ElympicsPlayer.FromIndex(playerData.PlayerId), out var inputReader))
         {
@@ -36,10 +33,10 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
         ProcessMovement(sidewaysMovement, jump, fire1, fire2, mousePos);
     }
 
-    private void ProcessMovement(float sideMovementValue, bool jump, bool fire1, bool fire2, Vector3 mousePos)
+    private void ProcessMovement(float sideMovementValue, bool jump, bool fire1, bool fire2, Vector2 mousePos)
 	{
     	playerMovement.ProcessMovement(sideMovementValue, jump);// <- NOTE: nie przekazujemy fire (jeszcze).
-        toolHandler.HeldItemDir = mousePos - HeldItemPivot.position;
+        toolHandler.HandleMousePosition(mousePos);
         if (fire1 || fire2)
         {
             if(fire1)
