@@ -51,6 +51,12 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
         HUDController.HUD.displayHealth(CurrentHealth.Value);
     }
 
+    public void SetDead()
+    {
+        CurrentHealth.Value = 0;
+        Die();
+    }
+
     public void ChangeHealth(float value)
     {
         if (!Elympics.IsServer)
