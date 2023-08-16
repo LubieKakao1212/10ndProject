@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameName: 10nd Game
   gameId: ed7ab2dc-1acb-4ea2-87f3-16122c1b6a4a
-  gameVersion: 0.3.2
+  gameVersion: 2M.p4
   players: 2
   gameplayScene: Assets/Scenes/GameScene.unity
   gameplaySceneAsset: {fileID: 102900000, guid: 2e75fa0eb969a234799aee6485313d5a, type: 3}
@@ -48,8 +48,8 @@ MonoBehaviour:
   webPortForHalfRemoteMode: 9102
   playerIndexForHalfRemoteMode: 1
   testMatchData:
-    queueName: 
-    regionName: 
+    queueName: FreeForAll
+    regionName: warsaw
   testPlayers:
   - userId: 0
     isBot: 0

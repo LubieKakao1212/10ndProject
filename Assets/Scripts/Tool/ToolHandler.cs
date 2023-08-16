@@ -24,12 +24,12 @@ namespace Tool
 
 		protected bool IsReady => currentTimeBetweenShots.Value >= timeBetweenShots;
 		//public GameObject Owner => this.transform.root.gameObject;
+		[SerializeField]
 		public ElympicsFloat gun_angle = new ElympicsFloat();
 		[SerializeField] private Transform handsTargetPivot = null;
 		[field: SerializeField] public Transform Barrel { get; private set; }
 
         public Transform HeldItemPivot => handsTargetPivot;
-		public Vector2 HeldItemDir = new Vector2();
 		public Tool tool;
 
 		//public Vector2 AimDirection { get; set; }//kierunek w ktorym celuje (wektor od transform.position do kursora)
@@ -42,10 +42,7 @@ namespace Tool
 
 			gun_angle.ValueChanged += (vOld, vNew) =>
 			{
-				if (!IsPredictableForMe)
-				{
-                    HandleMousePosition(new Vector2(Mathf.Cos(vNew), Mathf.Sin(vNew)));
-                }
+				SetDirection(vNew);
 			};
 		}
 
@@ -99,7 +96,7 @@ namespace Tool
 		public void ElympicsUpdate()
 		{
 			//heldItemPivot.right = HeldItemDir;
-			gun_angle.Value = handsTargetPivot.eulerAngles.z;
+			//gun_angle.Value = handsTargetPivot.eulerAngles.z;
 
 			if (!IsReady)
 			{
@@ -110,16 +107,19 @@ namespace Tool
 
         internal void HandleMousePosition(Vector2 mousePos)
         {
-			var dir = mousePos - (Vector2)handsTargetPivot.position;
-			
-			handsTargetPivot.right = dir;
+            if (IsPredictableForMe)
+            {
+                var dir = mousePos - (Vector2)handsTargetPivot.position;
+                gun_angle.Value = Mathf.Atan2(dir.y, dir.x);
+            }
+        }
 
-			character.HandleOrientation(dir.x);
+		private void SetDirection(float angle)
+		{
+			var dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            handsTargetPivot.right = dir;
 
-			if (IsPredictableForMe)
-			{
-				gun_angle.Value = Mathf.Atan2(mousePos.y, mousePos.x);
-			}
+            character.HandleOrientation(dir.x);
         }
     }
 }
