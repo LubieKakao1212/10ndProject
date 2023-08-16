@@ -36,7 +36,7 @@ public class HUDController : MonoBehaviour
 
     public void displayHealth(float newHealth)//Me can't into events
     {
-        Debug.Log("OMGWTFBBQ " + gameObject.name);
+        //Debug.Log("OMGWTFBBQ " + gameObject.name + ' ' + newHealth);
         if(newHealth < 0)
             newHealth = 0;
         currentHealth = newHealth;

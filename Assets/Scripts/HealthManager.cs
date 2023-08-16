@@ -11,13 +11,22 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
     //public List<Transform> respawnPoints = new List<Transform>();
     
     public ElympicsBool IsDead { get; protected set; } = new ElympicsBool(false);
-    private float currentHealth;
+    public ElympicsFloat CurrentHealth{ get; set; } = new ElympicsFloat(100.0f);
 
     public event Action OnLocalDeath;
 
+    public event Action<float> HealthChanged;
+
+    private void OnHealthUpdated(float oldValue, float newValue)
+    {
+        HealthChanged?.Invoke(newValue);
+    }
+
     public void Initialize()
     {
-        currentHealth = maxHealth;
+        CurrentHealth.ValueChanged += OnHealthUpdated;
+        
+        CurrentHealth.Value = maxHealth;
         /*IsDead.ValueChanged += (vOld, vNew) => 
         {
             if (vNew)
@@ -37,6 +46,11 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
         OnLocalDeath?.Invoke();
     }
 
+    private void Update()
+    {
+        HUDController.HUD.displayHealth(CurrentHealth.Value);
+    }
+
     public void ChangeHealth(float value)
     {
         if (!Elympics.IsServer)
@@ -44,12 +58,12 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
             Debug.Log("Client Health change " + gameObject.name);
             if(IsPredictableForMe)
             {
-                HUDController.HUD.displayHealth(currentHealth + value);
+                HUDController.HUD.displayHealth(CurrentHealth.Value + value);
             }
             return;
         }
-        currentHealth += value;
-        if(currentHealth <= 0)
+        CurrentHealth.Value += value;
+        if(CurrentHealth.Value <= 0)
         {
             Die();
             //wylacz widocznosc czy cos
@@ -58,7 +72,7 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
 
     public void ResetHealth()
     {
-        currentHealth = maxHealth;
+        CurrentHealth.Value = maxHealth;
         IsDead.Value = false;
     }
 
