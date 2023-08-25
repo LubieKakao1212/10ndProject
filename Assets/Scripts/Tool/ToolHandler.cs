@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Elympics;
+using System;
+using Visuals;
 
 namespace Tool
 {
@@ -13,9 +15,9 @@ namespace Tool
 		[SerializeField] private HealthManager healthManager = null;
 		public PlayerData GetPlayerData => playerData;
 		[SerializeField] private Collider2D playerCollider = null;
-		public Collider2D GetPlayerCollider => playerCollider; //Mozliwe ze bedzie trzeba zamienic na "playerColliders[]" jak przybedzie colliderow
-		public Transform barrel = null;
-
+        [SerializeField]
+        private Character character;
+        public Collider2D GetPlayerCollider => playerCollider; //Mozliwe ze bedzie trzeba zamienic na "playerColliders[]" jak przybedzie colliderow
 
 		public ElympicsFloat currentTimeBetweenShots = new ElympicsFloat();
 		protected float timeBetweenShots = 0.0f;
@@ -23,10 +25,12 @@ namespace Tool
 
 		protected bool IsReady => currentTimeBetweenShots.Value >= timeBetweenShots;
 		//public GameObject Owner => this.transform.root.gameObject;
+		[SerializeField]
 		public ElympicsFloat gun_angle = new ElympicsFloat();
-		[SerializeField] private Transform heldItemPivot = null;
-		public Transform HeldItemPivot => heldItemPivot;
-		public Vector2 HeldItemDir = new Vector2();
+		[SerializeField] private Transform handsTargetPivot = null;
+		[field: SerializeField] public Transform Barrel { get; private set; }
+
+        public Transform HeldItemPivot => handsTargetPivot;
 		public Tool tool;
 
 		//public Vector2 AimDirection { get; set; }//kierunek w ktorym celuje (wektor od transform.position do kursora)
@@ -36,16 +40,21 @@ namespace Tool
 			CalculateTimeBetweenShoots(tool ? tool.fireRate : 0);
 			if (!playerData)
 				playerData = GetComponent<PlayerData>();
+
+			gun_angle.ValueChanged += (vOld, vNew) =>
+			{
+				SetDirection(vNew);
+			};
 		}
 
 		public void Update()
 		{
-			if(IsPredictableForMe)
+			/*if(IsPredictableForMe)
 			{
-				heldItemPivot.right = HeldItemDir;
+				handsTargetPivot.right = HeldItemDir;
 				return;
 			}
-			heldItemPivot.eulerAngles = new Vector3(0, 0, gun_angle.Value);
+			handsTargetPivot.eulerAngles = new Vector3(0, 0, gun_angle.Value);*/
 		}
 
 		public void CalculateTimeBetweenShoots(float fireRate = 0)
@@ -88,7 +97,7 @@ namespace Tool
 		public void ElympicsUpdate()
 		{
 			//heldItemPivot.right = HeldItemDir;
-			gun_angle.Value = heldItemPivot.eulerAngles.z;
+			//gun_angle.Value = handsTargetPivot.eulerAngles.z;
 
 			if (!IsReady)
 			{
@@ -96,5 +105,22 @@ namespace Tool
 
 			}
 		}
-	}
+
+        internal void HandleMousePosition(Vector2 mousePos)
+        {
+            if (IsPredictableForMe)
+            {
+                var dir = mousePos - (Vector2)handsTargetPivot.position;
+                gun_angle.Value = Mathf.Atan2(dir.y, dir.x);
+            }
+        }
+
+		private void SetDirection(float angle)
+		{
+			var dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            handsTargetPivot.right = dir;
+
+            character.HandleOrientation(dir.x);
+        }
+    }
 }
