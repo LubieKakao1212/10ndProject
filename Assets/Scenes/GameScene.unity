@@ -431,7 +431,7 @@ Transform:
   m_Children:
   - {fileID: 1100382384}
   m_Father: {fileID: 0}
-  m_RootOrder: 9
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &325720427 stripped
 Transform:
@@ -536,7 +536,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9050145154004722561, guid: 84485247f5076144abf1e20e75d7df58, type: 3}
       propertyPath: m_RootOrder
-      value: 10
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 9050145154004722561, guid: 84485247f5076144abf1e20e75d7df58, type: 3}
       propertyPath: m_LocalPosition.x
@@ -983,6 +983,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1727444954}
+  - {fileID: 1792025094}
   m_Father: {fileID: 0}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1190,13 +1191,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1792025091}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -509.5, y: -228, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 8
+  m_Father: {fileID: 1702834140}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1792025095
 MonoBehaviour:
@@ -1297,6 +1298,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1448449544621367594, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
+      propertyPath: generator
+      value: 
+      objectReference: {fileID: 11400000, guid: 2ab4bdcfadc257b46b52503d8822b635, type: 2}
     - target: {fileID: 6235421648284623640, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: m_RootOrder
       value: 2
@@ -1458,6 +1463,10 @@ PrefabInstance:
     - target: {fileID: 474442908575276258, guid: a59909ceaa425ea4ebf79bac36881b05, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 842842034170418109, guid: a59909ceaa425ea4ebf79bac36881b05, type: 3}
+      propertyPath: networkId
+      value: 29
       objectReference: {fileID: 0}
     - target: {fileID: 2665214309811530325, guid: a59909ceaa425ea4ebf79bac36881b05, type: 3}
       propertyPath: m_IsActive

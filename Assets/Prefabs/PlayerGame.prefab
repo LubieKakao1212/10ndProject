@@ -7,9 +7,49 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 362169941841705605, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9259806
+      objectReference: {fileID: 0}
+    - target: {fileID: 362169941841705605, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.37757108
+      objectReference: {fileID: 0}
+    - target: {fileID: 765750571345091571, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7508294
+      objectReference: {fileID: 0}
+    - target: {fileID: 765750571345091571, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.6604962
+      objectReference: {fileID: 0}
     - target: {fileID: 1217685549766823409, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: cameraReference
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1776530613246236719, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.23572229
+      objectReference: {fileID: 0}
+    - target: {fileID: 1776530613246236719, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9718205
+      objectReference: {fileID: 0}
+    - target: {fileID: 2415629092011454648, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.8749926
+      objectReference: {fileID: 0}
+    - target: {fileID: 2415629092011454648, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.48413637
+      objectReference: {fileID: 0}
+    - target: {fileID: 2461536664931181039, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.26423836
+      objectReference: {fileID: 0}
+    - target: {fileID: 2461536664931181039, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.96445745
       objectReference: {fileID: 0}
     - target: {fileID: 3023711503847239200, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
       propertyPath: m_Name
@@ -91,8 +131,41 @@ PrefabInstance:
       propertyPath: respawnPoints.Array.data[2]
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 4450947855718691455, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9446378
+      objectReference: {fileID: 0}
+    - target: {fileID: 4450947855718691455, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.3281152
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+--- !u!1 &2845135836097537647 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5576766829944124440, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+  m_PrefabInstance: {fileID: 7646923165197914743}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6599194178332829963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2845135836097537647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606225db92d59440a1e4339037a9838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interpolationTarget: {fileID: 4893501350563839058}
+  Position: 3
+  Rotation: 0
+--- !u!4 &4893501350563839058 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3023711503847239205, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
+  m_PrefabInstance: {fileID: 7646923165197914743}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4893501350563839063 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3023711503847239200, guid: cacdcb8948365d04ebf9944208344b36, type: 3}
