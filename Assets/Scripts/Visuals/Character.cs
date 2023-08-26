@@ -18,13 +18,27 @@ namespace Visuals
         private LimbSolver2D ArmRLimb;
 
         [SerializeField]
+        private Transform TargetNear;
+        [SerializeField]
+        private Transform TargetFar;
+
+        [SerializeField]
         private Transform ArmL;
         [SerializeField]
         private Transform ArmR;
-
-
+        
         [SerializeField]
         private float armOffset;
+
+        [SerializeField]
+        private SpriteRenderer weaponSprite;
+
+        private float weaponX;
+
+        private void Awake()
+        {
+            weaponX = weaponSprite.transform.localPosition.x;   
+        }
 
         public void HandleOrientation(float dirX)
         {
@@ -35,6 +49,9 @@ namespace Visuals
                 ArmLLimb.flip = !orientation;
                 ArmRLimb.flip = !orientation;
 
+                ArmLLimb.GetChain(0).target = orientation ? TargetNear : TargetFar;
+                ArmRLimb.GetChain(0).target = !orientation ? TargetNear : TargetFar;
+
                 var armLPos = ArmL.transform.position;
                 var armRPos = ArmR.transform.position;
 
@@ -43,6 +60,13 @@ namespace Visuals
 
                 ArmL.transform.position = armLPos;
                 ArmR.transform.position = armRPos;
+
+                weaponSprite.flipX = !orientation;
+                weaponSprite.transform.localEulerAngles = orientation ? new Vector3(0f, 0f, 180f) : Vector3.zero;
+
+                var weaponPos = weaponSprite.transform.localPosition;
+                weaponPos.x = orientation ? -weaponX : weaponX;
+                weaponSprite.transform.localPosition = weaponPos;
 
                 characterOrientation = orientation;
             }
