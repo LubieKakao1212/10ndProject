@@ -8,11 +8,11 @@ using Util;
 
 namespace Terrain
 {
-    public class TerrainManager : MonoBehaviour, IInitializable
+    public class TerrainController : MonoBehaviour, IInitializable
     {
         //Not anymore
         //Hidden for now
-        public static TerrainManager Instance { get; private set; }
+        //public static TerrainManager Instance { get; private set; }
 
         public int CellCount => terrainSize.x * terrainSize.y;
 
@@ -29,6 +29,9 @@ namespace Terrain
 
         [SerializeField]
         private Vector2Int chunkSize;
+
+        [field: SerializeField]
+        public float Hardness { get; private set; } = 1f;
 
         [SerializeField]
         private TerrainChunk chunkPrefab;
@@ -85,9 +88,6 @@ namespace Terrain
 
         public void Initialize()
         {
-            Assert.IsNull(Instance, $"Dilicate Terrain manager {{{this}}} {{{Instance}}}");
-            Instance = this;
-
             //Random.InitState(1337);
             var testArr = Enumerable.Repeat(PrepareValue(1f), terrainSize.x * terrainSize.y).ToArray();//.Select((_) => Random.Range(1f, 1f)).ToArray();
 

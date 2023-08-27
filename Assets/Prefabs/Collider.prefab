@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7423685163901403064}
   - component: {fileID: 7423685163901403065}
+  - component: {fileID: -8502076260098561373}
   m_Layer: 0
   m_Name: Collider
   m_TagString: Untagged
@@ -54,3 +55,15 @@ EdgeCollider2D:
   m_AdjacentEndPoint: {x: 0.96, y: 2.09}
   m_UseAdjacentStartPoint: 0
   m_UseAdjacentEndPoint: 0
+--- !u!114 &-8502076260098561373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7423685163901403066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6f31e24d69a074da29916b77469e8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

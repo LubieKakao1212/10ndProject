@@ -14,7 +14,7 @@ namespace Terrain.Generator
         private TerrainGeneratorBase generator;
 
         [SerializeField]
-        private TerrainManager terrain;
+        private TerrainController terrain;
 
         [SerializeField]
         private TerrainSync sync;
