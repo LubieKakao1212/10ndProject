@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
 using UnityEditor;
+using UnityEngine.Rendering.Universal.Internal;
 
 [CreateAssetMenu(menuName = "Terrain/Importer")]
 public class TerrainImporter : TerrainGeneratorBase
@@ -148,7 +149,13 @@ public class TerrainImporter : TerrainGeneratorBase
             debugTex.filterMode = FilterMode.Point;
             debugTex.name = "DebugTex";
 
-            debugTex.SetPixels(data.Select((v) => new Color(v, v, v, 1f)).ToArray(), 0);
+            debugTex.SetPixels32(data.Select((v) => {
+                var p1 = (short)(v * 128 + 128);
+                Debug.Log(p1);
+                var p = (byte) p1;
+                return new Color32(p, p, p, 255);
+                }
+            ).ToArray(), 0);
 
             debugTex.Apply();
 #if UNITY_EDITOR

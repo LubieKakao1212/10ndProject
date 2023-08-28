@@ -1366,6 +1366,10 @@ PrefabInstance:
       propertyPath: terrainSize.y
       value: 24
       objectReference: {fileID: 0}
+    - target: {fileID: 7795099598257812180, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
 --- !u!114 &1867486747 stripped
