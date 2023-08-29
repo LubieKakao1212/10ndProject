@@ -3,7 +3,6 @@ using Elympics;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Assertions;
 using Util;
 
 namespace Terrain
@@ -101,7 +100,11 @@ namespace Terrain
 
             foreach (var c in chunkCount.allPositionsWithin)
             {
-                chunks.Add(c, Instantiate(chunkPrefab, (Vector3)(Vector2)(c * chunkSize) + transform.position, Quaternion.identity, transform));
+                var chunk = Instantiate(chunkPrefab, transform, false);
+                chunk.transform.localPosition = (Vector3)(Vector2)(c * chunkSize);
+                chunk.transform.localRotation = Quaternion.identity;
+                chunks.Add(c, chunk);
+                
                 dirtyChunks.Add(c);
             }
             RemeshChanges();
