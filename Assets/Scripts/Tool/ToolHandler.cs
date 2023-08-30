@@ -13,7 +13,7 @@ namespace Tool
 		[SerializeField] private Sprite weaponSprite = null;
 		[SerializeField] private PlayerData playerData = null;
 		[SerializeField] private HealthManager healthManager = null;
-		public PlayerData GetPlayerData => playerData;
+		public PlayerData PlayerData => playerData;
 		[SerializeField] private Collider2D playerCollider = null;
         [SerializeField]
         private Character character;

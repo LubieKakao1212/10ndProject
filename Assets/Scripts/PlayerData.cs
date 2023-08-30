@@ -1,11 +1,30 @@
+using Elympics;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Assertions;
 
-public class PlayerData : MonoBehaviour
+public class PlayerData : ElympicsMonoBehaviour, IInitializable
 {
-    [Header("Parameters:")]
-    [SerializeField] private int playerId = 0;
+    public static PlayerData LocalClientPlayer { get; private set; }
+    
+    public ElympicsPlayer PlayerId => playerId;
 
-    public int PlayerId => playerId;
+    public HealthManager HP => hp;
+
+    [Header("Parameters:")]
+    [SerializeField] private ElympicsPlayer playerId;
+
+    [Header("Systems:")]
+    [SerializeField] private HealthManager hp;
+
+    public void Initialize()
+    {
+        playerId = PredictableFor;
+        if (Elympics.IsClient && IsPredictableForMe)
+        {
+            Assert.IsNull($"Multiple Local Players?! {this}  and  {LocalClientPlayer}");
+            LocalClientPlayer = this;
+        }
+    }
 }

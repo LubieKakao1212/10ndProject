@@ -20,7 +20,7 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
         var fire2 = false;
         Vector2 mousePos = Vector2.zero;
 
-        if (ElympicsBehaviour.TryGetInput(ElympicsPlayer.FromIndex(playerData.PlayerId), out var inputReader))
+        if (ElympicsBehaviour.TryGetInput(playerData.PlayerId, out var inputReader))
         {
             inputReader.Read(out sidewaysMovement);
             inputReader.Read(out jump);

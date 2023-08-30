@@ -200,7 +200,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ddf4a7e8f8fbcc4da6611584b018e5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerId: 0
+  playerId:
+    playerIndex: 0
+  hp: {fileID: 4343521103973964055}
 --- !u!114 &1217685549766823409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -394,6 +396,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 3023711503847239205}
     m_Modifications:
+    - target: {fileID: 1326995087907913598, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2821124498796315781, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
       propertyPath: source
       value: 

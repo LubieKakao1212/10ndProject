@@ -6,12 +6,11 @@ using System;
 
 public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
 {
-    [SerializeField] private float maxHealth = 100.0f;
-    //[SerializeField] private HUDController hUDController = null;
-    //public List<Transform> respawnPoints = new List<Transform>();
+    [field: SerializeField]
+    public float MaxHealth { get; private set; } = 100.0f;
     
     public ElympicsBool IsDead { get; protected set; } = new ElympicsBool(false);
-    public ElympicsFloat CurrentHealth{ get; set; } = new ElympicsFloat(100.0f);
+    public ElympicsFloat CurrentHealth { get; set; } = new ElympicsFloat(100.0f);
 
     public event Action OnLocalDeath;
 
@@ -26,59 +25,36 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
     {
         CurrentHealth.ValueChanged += OnHealthUpdated;
         
-        CurrentHealth.Value = maxHealth;
-        /*IsDead.ValueChanged += (vOld, vNew) => 
-        {
-            if (vNew)
-            {
-                //Die();
-            }
-            else
-            {
-                //Nothing
-            }
-        };*/
+        CurrentHealth.Value = MaxHealth;
     }
 
     private void Die()
     {
-        IsDead.Value = true;
-        OnLocalDeath?.Invoke();
-    }
-
-    private void Update()
-    {
-        HUDController.HUD.displayHealth(CurrentHealth.Value);
+        if (!IsDead.Value)
+        {
+            CurrentHealth.Value = 0;
+            IsDead.Value = true;
+            OnLocalDeath?.Invoke();
+        }
     }
 
     public void SetDead()
     {
-        CurrentHealth.Value = 0;
         Die();
     }
 
     public void ChangeHealth(float value)
     {
-        if (!Elympics.IsServer)
-        {
-            Debug.Log("Client Health change " + gameObject.name);
-            if(IsPredictableForMe)
-            {
-                HUDController.HUD.displayHealth(CurrentHealth.Value + value);
-            }
-            return;
-        }
         CurrentHealth.Value += value;
         if(CurrentHealth.Value <= 0)
         {
             Die();
-            //wylacz widocznosc czy cos
         }
     }
 
     public void ResetHealth()
     {
-        CurrentHealth.Value = maxHealth;
+        CurrentHealth.Value = MaxHealth;
         IsDead.Value = false;
     }
 

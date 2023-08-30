@@ -15,7 +15,7 @@ namespace Tool.Action
             Vector2 dir = new Vector2();
             Vector2 origin = handler.transform.position;
             dir = (target - origin).normalized;
-            var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, ElympicsPlayer.FromIndex(handler.GetPlayerData.PlayerId));
+            var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, handler.PlayerData.PlayerId);
             //var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, ElympicsPlayer.World);
 
             // ^^^ ummm... nie mam pojecia czemu to dziala
