@@ -22,7 +22,7 @@ namespace Terrain
         private FalloffType falloffType = FalloffType.Exponential | FalloffType.Quintic;
 
         [SerializeField]
-        private TerrainManager terrain;
+        private TerrainController terrain;
         [SerializeField]
         private TerrainSync sync;
 

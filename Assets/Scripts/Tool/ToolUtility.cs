@@ -16,7 +16,7 @@ namespace Tool
             Collider2D[] resoults = Physics2D.OverlapCircleAll(origin, radius);
             foreach (Collider2D resoult in resoults)
             {
-                Debug.Log("HEY LOOK OVER HERE " + resoult.name);
+                //Debug.Log("HEY LOOK OVER HERE " + resoult.name);
                 if (resoult.tag == "Player")
                 {
                     if (resoult.transform.TryGetComponent(out HealthManager healthManager))
@@ -29,8 +29,26 @@ namespace Tool
 
         public static void DoTerrainAOE(Vector2 origin, float radius, float damage)
         {
-            TerrainManager.Instance.SilentModifyCircle(origin, radius, -damage, falloffType: Util.FalloffType.Quintic);
-            TerrainManager.Instance.Dirtify();
+            foreach (var terrain in FindTerrain(origin, radius))
+            {
+                terrain.SilentModifyCircle(origin, radius, -damage, falloffType: Util.FalloffType.Quintic);
+                terrain.Dirtify();
+            }
+        }
+
+        public static IEnumerable<TerrainController> FindTerrain(Vector2 origin, float radius)
+        {
+            var detected = new HashSet<TerrainController>();
+            foreach(var hit in Physics2D.OverlapCircleAll(origin, radius))
+            {
+                var terrain = hit.GetComponent<TerrainLink>();
+                if (terrain != null)
+                {
+                    detected.Add(terrain.terrain);
+                }
+            }
+
+            return detected;
         }
 
         public static void DoMixedAOE(Vector2 origin, float radius, float damage, float terrainDamageRadiusMul = 1.1f, float terrainDamage = 2f)
@@ -39,7 +57,7 @@ namespace Tool
             DoTerrainAOE(origin, radius * terrainDamageRadiusMul, terrainDamage);
         }
 
-        public static void DoMixedAOEWithVisuals(IElympics elympics, ExplosionVisuals visualsPrefab, Vector2 origin, float radius, float damage, float terrainDamageRadiusMul = 1.1f, float terrainDamage = 2f)
+        public static void DoMixedAOEWithVisuals(IElympics elympics,  ExplosionVisuals visualsPrefab, Vector2 origin, float radius, float damage, float terrainDamageRadiusMul = 1.1f, float terrainDamage = 2f)
         {
             if (elympics.IsServer)
             {
