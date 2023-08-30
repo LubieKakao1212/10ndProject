@@ -186,7 +186,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 262644832}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 39.3, y: 29.2, z: -10}
+  m_LocalPosition: {x: -99.5, y: 97, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -382,7 +382,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1086616106}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 39.3, y: 29.2, z: -10}
+  m_LocalPosition: {x: -99.5, y: 97, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -942,6 +942,38 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1686099361681970456, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: chunkSize.x
+      value: 31
+      objectReference: {fileID: 0}
+    - target: {fileID: 1686099361681970456, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: chunkSize.y
+      value: 31
+      objectReference: {fileID: 0}
+    - target: {fileID: 1686099361681970456, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: terrainSize.x
+      value: 128
+      objectReference: {fileID: 0}
+    - target: {fileID: 1686099361681970456, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: terrainSize.y
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 1686099361681970459, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -14.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529228929074603480, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: m_DynamicOccludee
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4750893656970378438, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: m_DynamicOccludee
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4813650988845851911, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: m_DynamicOccludee
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5021353278008422736, guid: 50f38197950596c42a737c8fde17959b, type: 3}
       propertyPath: cinemachineVirtualCamera
       value: 
@@ -994,9 +1026,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7301961216829003043, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: m_DynamicOccludee
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8044974647421686715, guid: 50f38197950596c42a737c8fde17959b, type: 3}
       propertyPath: m_Name
       value: Map
+      objectReference: {fileID: 0}
+    - target: {fileID: 8281379456312691964, guid: 50f38197950596c42a737c8fde17959b, type: 3}
+      propertyPath: m_DynamicOccludee
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 50f38197950596c42a737c8fde17959b, type: 3}
