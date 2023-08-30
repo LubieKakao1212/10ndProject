@@ -38,7 +38,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 079e43a0fc0c7f34bb655adda2a4964f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskTex:
@@ -65,7 +65,7 @@ Material:
     m_Floats:
     - _Cutoff: 0.215
     - _EnableExternalAlpha: 0
-    - _Opacity: 0.1
+    - _Opacity: 1
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
