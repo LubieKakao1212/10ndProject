@@ -65,7 +65,7 @@ Material:
     m_Floats:
     - _Cutoff: 0.215
     - _EnableExternalAlpha: 0
-    - _Opacity: 1
+    - _Opacity: 0.433
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
