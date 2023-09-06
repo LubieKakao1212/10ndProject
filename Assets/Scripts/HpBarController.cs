@@ -29,6 +29,6 @@ public class HpBarController : MonoBehaviour
 
         healthBar.fillAmount = ratio;
 
-        healthBar.color = Color.HSVToRGB(Mathf.Lerp(120f, 0f, ratio) / 360f, 1f, 1f);
+        healthBar.color = Color.HSVToRGB(Mathf.Lerp(0, 120f, ratio) / 360f, 1f, 1f);
     }
 }
