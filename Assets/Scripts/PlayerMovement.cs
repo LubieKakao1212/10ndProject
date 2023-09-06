@@ -12,8 +12,11 @@ public class PlayerMovement : MonoBehaviour
 	[SerializeField] private float acceleration = 50.0f;
     [SerializeField] private float jumpForce = 50.0f;
     [SerializeField] private byte maxJumps = 2;
+    [SerializeField] private LayerMask terrainMask = 0;
     private byte remainingJumps; //WIP
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Transform raycastOrigin = null;
+    [SerializeField] private float raycastLength = 0.3f;
 
 
     private void Awake ()
@@ -47,14 +50,52 @@ public class PlayerMovement : MonoBehaviour
 
     public void ApplyMovement(float movementDirection, bool jump)//NOTE: jesli jump sie buguje to prawdopodobnie ma to cos wspulnego z tym jak input jest procesowany w InputProvider.cs
     {
-        rb.AddForce(Vector2.right * CalculateForce(movementDirection), ForceMode2D.Impulse); //lewo prawo (zapytac sie czy nie lepiej jest uzyc Impulse)
-
-        
         if(jump)//skok
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
 
+        if(movementDirection == 0)
+            return;
+
+
+        bool quickfix = false;
+        RaycastHit2D[] hits = new RaycastHit2D [5];
+        Vector2 sumaricVector = Vector2.zero;
+        //raycasting
+        for(int i = 0; i < 3; i++)
+        {
+            hits[i] = Physics2D.Raycast(raycastOrigin.position, new Vector2(-1 + i, -1), raycastLength); // it just works, trsut me i'm (almost) an engineer. (PS, dodac maske)
+            sumaricVector += hits[i].normal;
+        }
+        hits[3] = Physics2D.Raycast(raycastOrigin.position, new Vector2(-1, 0), raycastLength);
+        sumaricVector += hits[3].normal;
+        hits[4] = Physics2D.Raycast(raycastOrigin.position, new Vector2(1, 0), raycastLength);
+        sumaricVector += hits[4].normal;
+
+        sumaricVector = sumaricVector.normalized;
+        if(sumaricVector == Vector2.zero)
+        {
+            sumaricVector = Vector2.right;
+        }
+        else
+        {
+            sumaricVector = new Vector2(sumaricVector.y, -sumaricVector.x);
+        }
+        Debug.Log("sumaric vector = " + sumaricVector);
+        if(Vector2.Angle(sumaricVector, Vector2.up) < 30)
+        {
+            quickfix = true;
+            sumaricVector = Vector2.zero;
+        }
+
+
+
+        rb.AddForce(sumaricVector * CalculateForce(movementDirection), ForceMode2D.Impulse); //lewo prawo (zapytac sie czy nie lepiej jest uzyc Impulse)
+        if(quickfix)
+        {
+            rb.velocity = new Vector2(0, rb.velocity.y);
+        }
     }
 
     private float CalculateForce(float movementDirection)

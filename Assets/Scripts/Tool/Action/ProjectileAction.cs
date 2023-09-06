@@ -25,6 +25,7 @@ namespace Tool.Action
             Physics2D.IgnoreCollision(handler.GetPlayerCollider, projectile.GetComponent<Collider2D>());
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
             rb.isKinematic = false;
+            rb.velocity = handler.GetPlayerRb.velocity * Vector2.right;
             rb.AddForce(dir * launchForce, ForceMode2D.Impulse);
         }
     }
