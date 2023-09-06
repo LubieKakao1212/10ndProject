@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Elympics;
+using System;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public event Action OnJump;
+
     //[SerializeField] private Collider2D GroundChecker = null;
     [Header("Parameters:")]
     [SerializeField] private float walkingSpeed = 5.0f;
@@ -52,7 +55,11 @@ public class PlayerMovement : MonoBehaviour
     {
         if(jump)//skok
         {
+            var vel = rb.velocity;
+            vel.y = 0;
+            rb.velocity = vel;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            OnJump?.Invoke();
         }
 
         if(movementDirection == 0)
