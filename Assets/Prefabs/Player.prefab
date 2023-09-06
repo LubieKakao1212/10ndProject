@@ -77,6 +77,7 @@ Transform:
   m_Children:
   - {fileID: 5517397298409953701}
   - {fileID: 597054043756568912}
+  - {fileID: 5620175408855777659}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -247,7 +248,12 @@ MonoBehaviour:
   acceleration: 50
   jumpForce: 20
   maxJumps: 2
+  terrainMask:
+    serializedVersion: 2
+    m_Bits: 0
   rb: {fileID: 3023711503847239204}
+  raycastOrigin: {fileID: 5620175408855777659}
+  raycastLength: 0.5
 --- !u!114 &8257903684303411815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263,6 +269,7 @@ MonoBehaviour:
   weaponSprite: {fileID: 0}
   playerData: {fileID: 1237861145803284230}
   healthManager: {fileID: 4343521103973964055}
+  playerRb: {fileID: 0}
   playerCollider: {fileID: 3023711503847239207}
   character: {fileID: 2169349210826303706}
   currentTimeBetweenShots:
@@ -356,6 +363,37 @@ MonoBehaviour:
   availableFor: 1
   affectedObjects:
   - {fileID: 3167671074719855489}
+--- !u!1 &4997219831822328162
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5620175408855777659}
+  m_Layer: 6
+  m_Name: FloorRaycastOrigin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5620175408855777659
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4997219831822328162}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.75, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3023711503847239205}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8413349615664691429
 GameObject:
   m_ObjectHideFlags: 0

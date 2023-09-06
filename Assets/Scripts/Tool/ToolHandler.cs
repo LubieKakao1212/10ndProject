@@ -14,6 +14,8 @@ namespace Tool
 		[SerializeField] private PlayerData playerData = null;
 		[SerializeField] private HealthManager healthManager = null;
 		public PlayerData GetPlayerData => playerData;
+		[SerializeField] private Rigidbody2D playerRb = null;
+		public Rigidbody2D GetPlayerRb => playerRb;
 		[SerializeField] private Collider2D playerCollider = null;
         [SerializeField]
         private Character character;
@@ -40,7 +42,10 @@ namespace Tool
 			CalculateTimeBetweenShoots(tool ? tool.fireRate : 0);
 			if (!playerData)
 				playerData = GetComponent<PlayerData>();
-
+			
+			if (!playerRb)
+				playerRb = GetComponent<Rigidbody2D>();
+			
 			gun_angle.ValueChanged += (vOld, vNew) =>
 			{
 				SetDirection(vNew);

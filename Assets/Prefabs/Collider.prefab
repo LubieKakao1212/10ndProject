@@ -41,7 +41,7 @@ EdgeCollider2D:
   m_GameObject: {fileID: 7423685163901403066}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 5b9b4bcdab31df54e884448392bb6d90, type: 2}
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
