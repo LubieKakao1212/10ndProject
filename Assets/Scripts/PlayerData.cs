@@ -23,7 +23,7 @@ public class PlayerData : ElympicsMonoBehaviour, IInitializable
         playerId = PredictableFor;
         if (Elympics.IsClient && IsPredictableForMe)
         {
-            Assert.IsNull($"Multiple Local Players?! {this}  and  {LocalClientPlayer}");
+            Assert.IsNull(LocalClientPlayer, $"Multiple Local Players?! {this}  and  {LocalClientPlayer}");
             LocalClientPlayer = this;
         }
     }

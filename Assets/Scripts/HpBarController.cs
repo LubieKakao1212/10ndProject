@@ -17,6 +17,7 @@ public class HpBarController : MonoBehaviour
         }
         hp = PlayerData.LocalClientPlayer.HP;
         hp.HealthChanged += DisplayHealth;
+        DisplayHealth(hp.CurrentHealth.Value);
     }
 
     public void DisplayHealth(float newHealth)
@@ -28,6 +29,6 @@ public class HpBarController : MonoBehaviour
 
         healthBar.fillAmount = ratio;
 
-        healthBar.color = Color.HSVToRGB(Mathf.Lerp(120f, 0f, ratio), 1f, 1f);
+        healthBar.color = Color.HSVToRGB(Mathf.Lerp(120f, 0f, ratio) / 360f, 1f, 1f);
     }
 }

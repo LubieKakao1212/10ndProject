@@ -158,7 +158,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   explosionRadius: 10
-  damage: 50
+  damage: 10
   terrainDamage: 3
   explosionVisuals: {fileID: 7035846351533641116, guid: 0470ba8a635c12a41be8906ea35c8c00, type: 3}
 --- !u!1 &3868562341192706510
