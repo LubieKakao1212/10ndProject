@@ -20,7 +20,7 @@ namespace Terrain
         private int batchCount;
 
         [SerializeField]
-        private TerrainManager terrainManager;
+        private TerrainController terrainManager;
         
         public void Initialize()
         {

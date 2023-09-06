@@ -52,7 +52,7 @@ namespace Terrain
             foreach (var path in paths)
             {
                 var collider = Instantiate(colliderPrefab, colliderParent);
-
+                collider.GetComponent<TerrainLink>().Init();
                 collider.SetPoints(path);
             }
         }
