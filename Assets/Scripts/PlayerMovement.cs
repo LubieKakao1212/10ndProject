@@ -55,9 +55,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if(jump)//skok
         {
-            var vel = rb.velocity;
-            vel.y = 0;
-            rb.velocity = vel;
+            rb.velocity *= Vector2.right;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             OnJump?.Invoke();
         }
