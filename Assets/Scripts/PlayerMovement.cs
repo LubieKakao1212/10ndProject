@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake ()
     {
         remainingJumps = maxJumps;
-        Debug.Log("Bro do you even Awake!?");
+        //Debug.Log("Bro do you even Awake!?");
         //rb = GetComponent<Rigidbody2D>();
     }
 

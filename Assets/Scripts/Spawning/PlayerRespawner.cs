@@ -1,6 +1,7 @@
 using Elympics;
 using System.Collections;
 using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 namespace Spawning
@@ -15,6 +16,7 @@ namespace Spawning
 
         [SerializeField]
         private GameObject visualsRoot;
+        public event Action<int> HasBeenKilled;
 
         private void Awake()
         {
@@ -45,6 +47,7 @@ namespace Spawning
         private void OnDeath()
         {
             Despawn();
+            HasBeenKilled?.Invoke((int)PredictableFor);
             RespawnManager.Instance.AddTimerForPlayer(this);
         }
 

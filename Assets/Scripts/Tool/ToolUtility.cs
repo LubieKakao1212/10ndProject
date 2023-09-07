@@ -16,7 +16,7 @@ namespace Tool
             Collider2D[] resoults = Physics2D.OverlapCircleAll(origin, radius);
             foreach (Collider2D resoult in resoults)
             {
-                Debug.Log("HEY LOOK OVER HERE " + resoult.name);
+                //Debug.Log("HEY LOOK OVER HERE " + resoult.name);
                 if (resoult.tag == "Player")
                 {
                     if (resoult.transform.TryGetComponent(out HealthManager healthManager))
