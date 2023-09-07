@@ -33,6 +33,9 @@ namespace Visuals
         [SerializeField]
         private SpriteRenderer weaponSprite;
 
+        [SerializeField]
+        private SpriteRenderer characterSprite;
+
         private float weaponX;
 
         private void Awake()
@@ -67,6 +70,8 @@ namespace Visuals
                 var weaponPos = weaponSprite.transform.localPosition;
                 weaponPos.x = orientation ? -weaponX : weaponX;
                 weaponSprite.transform.localPosition = weaponPos;
+
+                characterSprite.flipX = orientation;
 
                 characterOrientation = orientation;
             }

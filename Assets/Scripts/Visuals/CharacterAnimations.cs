@@ -15,7 +15,11 @@ public class CharacterAnimations : MonoBehaviour
 
     private void Awake()
     {
-        movement.OnJump += TriggerJump;
+        //movement.OnJump += TriggerJump;
+        movement.IsGrounded.ValueChanged += (vOld, vNew) =>
+        {
+            animator.SetBool("Grounded", vNew);
+        };
     }
 
     private void Update()
@@ -23,7 +27,7 @@ public class CharacterAnimations : MonoBehaviour
         animator.SetFloat("SpeedY", rigid.velocity.y);
     }
 
-    private void TriggerJump()
+    public void TriggerJump()
     {
         animator.SetTrigger("Jump");
     }

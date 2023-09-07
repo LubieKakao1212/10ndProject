@@ -56,6 +56,7 @@ GameObject:
   - component: {fileID: 8386910183024802649}
   - component: {fileID: 7952981687883124877}
   - component: {fileID: 6882630887766427698}
+  - component: {fileID: 7028893492087363764}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -293,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 721a46b750d5fff48be2bad7d95e2dcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 100
+  <MaxHealth>k__BackingField: 100
 --- !u!114 &4363238941936530986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -365,6 +366,20 @@ MonoBehaviour:
   availableFor: 1
   affectedObjects:
   - {fileID: 3167671074719855489}
+--- !u!114 &7028893492087363764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3023711503847239200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac69985cfc7b33c4887a098ea805bc02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animations: {fileID: 1567417160576429763}
+  movement: {fileID: 1371787591382277206}
 --- !u!1 &4997219831822328162
 GameObject:
   m_ObjectHideFlags: 0
@@ -502,6 +517,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.y
       value: -0.5798549
       objectReference: {fileID: 0}
+    - target: {fileID: 5060396370018100847, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.3432994
+      objectReference: {fileID: 0}
     - target: {fileID: 5084856105258044502, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
       propertyPath: interpolationTarget
       value: 
@@ -509,6 +528,10 @@ PrefabInstance:
     - target: {fileID: 6379755949901673244, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473907284319565311, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.40856755
       objectReference: {fileID: 0}
     - target: {fileID: 6995689483526225157, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
       propertyPath: m_LocalRotation.w
@@ -548,6 +571,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
+--- !u!114 &1567417160576429763 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8202062880276359491, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}
+  m_PrefabInstance: {fileID: 7211108673543227264}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a309240c991dbcd47bb31bdaa59f57a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &2169349210826303706 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8793298875304324954, guid: 157962134418bf94cbd0bf70cb195f13, type: 3}

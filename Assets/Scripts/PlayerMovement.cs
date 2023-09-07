@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using Elympics;
 using System;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IObservable
 {
     public event Action OnJump;
 
@@ -21,12 +21,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform raycastOrigin = null;
     [SerializeField] private float raycastLength = 0.3f;
 
+    public ElympicsBool IsGrounded { get; } = new ElympicsBool();
 
     private void Awake ()
     {
         remainingJumps = maxJumps;
-        Debug.Log("Bro do you even Awake!?");
-        //rb = GetComponent<Rigidbody2D>();
     }
 
     public void ProcessMovement(float sideMovementValue, bool jump) //ta funkcja bedzie w przyszlosci dodawac komponent wertykalny przy skakaniu
@@ -65,18 +64,33 @@ public class PlayerMovement : MonoBehaviour
 
 
         bool quickfix = false;
-        RaycastHit2D[] hits = new RaycastHit2D [5];
         Vector2 sumaricVector = Vector2.zero;
+        var grounded = false;
         //raycasting
-        for(int i = 0; i < 3; i++)
+        var raycount = 5;
+        for (int i = 0; i < raycount; i++)
         {
-            hits[i] = Physics2D.Raycast(raycastOrigin.position, new Vector2(-1 + i, -1), raycastLength); // it just works, trsut me i'm (almost) an engineer. (PS, dodac maske)
+            float theta = (float)i / raycount;
+
+            var hit = Physics2D.Raycast(raycastOrigin.position, new Vector2(Mathf.Cos(theta), -Mathf.Sin(theta)), raycastLength, terrainMask);
+
+            if(hit.collider)
+            {
+                grounded = true;
+                sumaricVector += hit.normal;
+            }
+
+            /*hits[i] =  // it just works, trsut me i'm (almost) an engineer. (PS, dodac maske)
+            
             sumaricVector += hits[i].normal;
+            var hit = ;*/
         }
-        hits[3] = Physics2D.Raycast(raycastOrigin.position, new Vector2(-1, 0), raycastLength);
+        /*hits[3] = Physics2D.Raycast(raycastOrigin.position, new Vector2(-1, 0), raycastLength, terrainMask);
         sumaricVector += hits[3].normal;
-        hits[4] = Physics2D.Raycast(raycastOrigin.position, new Vector2(1, 0), raycastLength);
-        sumaricVector += hits[4].normal;
+        hits[4] = Physics2D.Raycast(raycastOrigin.position, new Vector2(1, 0), raycastLength, terrainMask);
+        sumaricVector += hits[4].normal;*/
+
+        IsGrounded.Value = grounded;
 
         sumaricVector = sumaricVector.normalized;
         if(sumaricVector == Vector2.zero)
@@ -93,8 +107,6 @@ public class PlayerMovement : MonoBehaviour
             quickfix = true;
             sumaricVector = Vector2.zero;
         }
-
-
 
         rb.AddForce(sumaricVector * CalculateForce(movementDirection), ForceMode2D.Impulse); //lewo prawo (zapytac sie czy nie lepiej jest uzyc Impulse)
         if(quickfix)

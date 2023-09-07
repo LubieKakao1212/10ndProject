@@ -36,7 +36,7 @@ namespace Visuals
             {
 
                 newPos.x = projectileAction.launchForce / 0.94f * (i + 1) * timeIncrement * cosTheta; //0.94 = projectile mass
-                newPos.y = projectileAction.launchForce / 0.94f * (i + 1) * timeIncrement * sinTheta - gravity * timeIncrement * timeIncrement * (i + 1) * (i + 1) / 2;
+                newPos.y = projectileAction.launchForce / 0.94f * (i + 1) * timeIncrement * sinTheta;// - gravity * timeIncrement * timeIncrement * (i + 1) * (i + 1) / 2;
                 targetingPoints[i].localPosition = newPos;
             }
         }
