@@ -288,12 +288,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e102d3365b225814285544ca919f2f30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  explosionRadius: 4
-  damage: 15
+  explosionRadius: 7.5
+  damage: 75
   terrainDamage: 2
   explosionVisuals: {fileID: 7035846351533641116, guid: 0470ba8a635c12a41be8906ea35c8c00, type: 3}
   fuseLeft:
-    currentValue: 5
+    currentValue: 3
   displayFuse:
     currentValue: -1
 --- !u!114 &-8162904861527239182
