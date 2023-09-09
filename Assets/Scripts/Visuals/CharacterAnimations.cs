@@ -24,7 +24,10 @@ public class CharacterAnimations : MonoBehaviour
 
     private void Update()
     {
-        animator.SetFloat("SpeedY", rigid.velocity.y);
+        var vel = rigid.velocity;
+        var speedX = Mathf.Abs(vel.x);
+        animator.SetFloat("SpeedX", speedX);
+        animator.SetFloat("VelocityY", vel.y);
     }
 
     public void TriggerJump()
