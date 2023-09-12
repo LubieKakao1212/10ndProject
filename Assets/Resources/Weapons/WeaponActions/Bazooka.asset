@@ -13,4 +13,10 @@ MonoBehaviour:
   m_Name: Bazooka
   m_EditorClassIdentifier: 
   projectilePrefab: {fileID: 3584192648176088309, guid: 326bf3f19f3604b42bea68b9242fe4aa, type: 3}
-  launchForce: 12.5
+  launchVelocity: 30
+  projectileTempoMul: 1.5
+  projectileDamage: 25
+  explosionRadius: 4
+  terrainDamage: 2
+  dir: {x: 0, y: 0}
+  origin: {x: 0, y: 0}

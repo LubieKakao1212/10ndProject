@@ -13,4 +13,10 @@ MonoBehaviour:
   m_Name: AR_Grenade
   m_EditorClassIdentifier: 
   projectilePrefab: {fileID: 3584192648176088309, guid: 450b76c4958a5d240a9a0a521d24dd47, type: 3}
-  launchForce: 10
+  launchVelocity: 20
+  projectileTempoMul: 1
+  projectileDamage: 25
+  explosionRadius: 10
+  terrainDamage: 2
+  dir: {x: 0, y: 0}
+  origin: {x: 0, y: 0}

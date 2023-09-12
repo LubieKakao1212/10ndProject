@@ -8,10 +8,10 @@ using Tool.Visuals;
 namespace Tool.Projectile 
 {
     public class Projectile : ElympicsMonoBehaviour, IUpdatable, IInitializable
-    { 
-        [SerializeField] private float explosionRadius = 1.0f;
-        [SerializeField] private float damage = 75.0f;
-        [SerializeField] private float terrainDamage = 2.0f;
+    {
+        [HideInInspector] public float explosionRadius = 1.0f;
+        [HideInInspector] public float damage = 75.0f;
+        [HideInInspector] public float terrainDamage = 2.0f;
 
         [SerializeField]
         private ExplosionVisuals explosionVisuals;

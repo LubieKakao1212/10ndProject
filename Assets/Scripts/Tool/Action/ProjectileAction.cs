@@ -1,32 +1,61 @@
+//#define Debug
+
+#if Debug
+//Prevents builds while debud is enabled
+using UnityEditor;
+#endif
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Elympics;
+using UnityEngine.Assertions;
 
 namespace Tool.Action
 {
     [CreateAssetMenu]
     public class ProjectileAction : ToolAction
     {
-        public GameObject projectilePrefab;
-        public float launchForce = 0;
+        [SerializeField] private GameObject projectilePrefab;
+        [SerializeField] private float launchVelocity = 10f;
+        [SerializeField] private float projectileTempoMul = 1f;
+
+        [SerializeField] private float projectileDamage = 25f;
+        [SerializeField] private float explosionRadius = 10f;
+
+        [Tooltip("You probably don't want to touch this")]
+        [SerializeField] private float terrainDamage = 2f;
+
+        [Header("Debug")]
+        [SerializeField] private Vector2 dir;        
+        [SerializeField] private Vector2 origin;        
+
         public override void Execute(ToolHandler handler, Vector2 target)
         {
-            Vector2 dir = new Vector2();
             Vector2 origin = handler.transform.position;
-            dir = (target - origin).normalized;
-            var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, handler.PlayerData.PlayerId);
+            var dir = (target - origin).normalized;
+            var projectileObj = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, handler.PlayerData.PlayerId);
             //var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, ElympicsPlayer.World);
 
             // ^^^ ummm... nie mam pojecia czemu to dziala
-            projectile.transform.position = handler.Barrel.position;
-            projectile.transform.rotation = handler.Barrel.rotation;
-
-            Physics2D.IgnoreCollision(handler.GetPlayerCollider, projectile.GetComponent<Collider2D>());
-            Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
+#if Debug
+            dir = this.dir;
+            var pos = this.origin;
+#else
+            var pos = handler.Barrel.position;
+#endif
+            projectileObj.transform.position = pos;
+            
+            Physics2D.IgnoreCollision(handler.GetPlayerCollider, projectileObj.GetComponent<Collider2D>());
+            Rigidbody2D rb = projectileObj.GetComponent<Rigidbody2D>();
             rb.isKinematic = false;
-            rb.velocity = handler.GetPlayerRb.velocity * Vector2.right;
-            rb.AddForce(dir * launchForce, ForceMode2D.Impulse);
+            rb.velocity = launchVelocity * projectileTempoMul * dir;
+            rb.gravityScale *= projectileTempoMul * projectileTempoMul;
+
+            var projectileCmp = projectileObj.GetComponent<Projectile.Projectile>();
+            projectileCmp.damage = projectileDamage;
+            projectileCmp.explosionRadius = explosionRadius;
+            projectileCmp.terrainDamage = terrainDamage;
         }
     }
 }

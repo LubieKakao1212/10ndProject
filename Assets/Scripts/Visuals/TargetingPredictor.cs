@@ -32,11 +32,15 @@ namespace Visuals
             float theta = pivot.localRotation.eulerAngles.z;
             float cosTheta = Mathf.Cos(theta * Mathf.Deg2Rad);
             float sinTheta = Mathf.Sin(theta * Mathf.Deg2Rad);
+            var spacing = 0.94f * timeIncrement; //0.94 = projectile mass
+            var dX = spacing * cosTheta;
+            var dY = spacing * sinTheta;
+
             for (int i = 0; i < targetingPoints.Count; i++)
             {
 
-                newPos.x = projectileAction.launchForce / 0.94f * (i + 1) * timeIncrement * cosTheta; //0.94 = projectile mass
-                newPos.y = projectileAction.launchForce / 0.94f * (i + 1) * timeIncrement * sinTheta;// - gravity * timeIncrement * timeIncrement * (i + 1) * (i + 1) / 2;
+                newPos.x = (i + 1) * dX; 
+                newPos.y = (i + 1) * dY; // - gravity * timeIncrement * timeIncrement * (i + 1) * (i + 1) / 2;
                 targetingPoints[i].localPosition = newPos;
             }
         }
