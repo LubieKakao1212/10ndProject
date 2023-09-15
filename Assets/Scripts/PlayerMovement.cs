@@ -101,7 +101,7 @@ public class PlayerMovement : MonoBehaviour, IObservable
         {
             sumaricVector = new Vector2(sumaricVector.y, -sumaricVector.x);
         }
-        Debug.Log("sumaric vector = " + sumaricVector);
+        //Debug.Log("sumaric vector = " + sumaricVector);
         if(Vector2.Angle(sumaricVector, Vector2.up) < 30)
         {
             quickfix = true;
@@ -131,8 +131,13 @@ public class PlayerMovement : MonoBehaviour, IObservable
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        List<ContactPoint2D> contacts = new List<ContactPoint2D>();
-        int check = collision.GetContacts(contacts);
+        if (collision.collider.tag == Tags.Terrain)
+        {
+            remainingJumps = maxJumps;
+        }
+
+        /*int check = collision.GetContacts(contacts);
+        //List<ContactPoint2D> contacts = new List<ContactPoint2D>();
         foreach(ContactPoint2D contact in contacts)
         {
             if(contact.point.y <= transform.position.y) // warunek do poprawy, lepiej zeby bylo z jakims offsetem (contact.point.y <= transform.position.y - offset)
@@ -140,36 +145,36 @@ public class PlayerMovement : MonoBehaviour, IObservable
                 remainingJumps = maxJumps;
                 break;
             }
+        }*/
+    }
+    /*
+        private void FixedUpdate()
+        {
+            //Debug.Log(currentMovementX);
+            rb.velocity = new Vector2(currentMovementX * walkingSpeed, rb.velocity.y);
         }
-    }
-/*
-    private void FixedUpdate()
-    {
-        //Debug.Log(currentMovementX);
-        rb.velocity = new Vector2(currentMovementX * walkingSpeed, rb.velocity.y);
-    }
 
-    private void OnLeftRightPerformed(InputAction.CallbackContext value)
-    {
-        currentMovementX = value.ReadValue<float>();
-    }
+        private void OnLeftRightPerformed(InputAction.CallbackContext value)
+        {
+            currentMovementX = value.ReadValue<float>();
+        }
 
-    private void OnLeftRightCancelled(InputAction.CallbackContext value)
-    {
-        currentMovementX = 0;
-    }
+        private void OnLeftRightCancelled(InputAction.CallbackContext value)
+        {
+            currentMovementX = 0;
+        }
 
-    private void OnEnable()
-    {
-        input.Enable();
-        input.Player.LeftRight.performed += OnLeftRightPerformed;
-        input.Player.LeftRight.canceled += OnLeftRightCancelled;
-    }
+        private void OnEnable()
+        {
+            input.Enable();
+            input.Player.LeftRight.performed += OnLeftRightPerformed;
+            input.Player.LeftRight.canceled += OnLeftRightCancelled;
+        }
 
-    private void OnDisable()
-    {
-        input.Disable();
-        input.Player.LeftRight.performed -= OnLeftRightPerformed;
-        input.Player.LeftRight.canceled -= OnLeftRightCancelled;
-    }*/
+        private void OnDisable()
+        {
+            input.Disable();
+            input.Player.LeftRight.performed -= OnLeftRightPerformed;
+            input.Player.LeftRight.canceled -= OnLeftRightCancelled;
+        }*/
 }

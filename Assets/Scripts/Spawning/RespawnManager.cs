@@ -18,10 +18,13 @@ namespace Spawning
         [SerializeField]
         private float respawnTime;
 
+        [field: SerializeField]
+        public Transform Graveyard { get; private set; }
+
         private HashSet<AutoTimeMachine> respawnTimers;
 
         private List<AutoTimeMachine> machinesToRemove;
-
+        
         public void Initialize()
         {
             Assert.IsNull(Instance, $"Duplicate {nameof(RespawnManager)} on {this} and {Instance}");
@@ -49,7 +52,7 @@ namespace Spawning
             }
 
             var m = new AutoTimeMachine(null, respawnTime);
-
+            
             m.Action = () =>
             {
                 player.Respawn(respawnPoints.GetRandom());
@@ -58,5 +61,10 @@ namespace Spawning
 
             respawnTimers.Add(m);
         }
+
+        /*public void MovePlayerToSpawnpoint(PlayerRespawner player)
+        {
+           //;
+        }*/
     }
 }

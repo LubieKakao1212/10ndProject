@@ -18,8 +18,11 @@ namespace Spawning
         private GameObject visualsRoot;
         public event Action<int> HasBeenKilled;
 
+        private Rigidbody2D rb;
+
         private void Awake()
         {
+            rb = GetComponent<Rigidbody2D>();
             healthManager.IsDead.ValueChanged += (vOld, vNew) =>
             {
                 if (Elympics.IsClient)
@@ -48,30 +51,28 @@ namespace Spawning
         {
             Despawn();
             HasBeenKilled?.Invoke((int)PredictableFor);
+            //RespawnManager.Instance.MovePlayerToSpawnpoint(this);
             RespawnManager.Instance.AddTimerForPlayer(this);
         }
 
         public void Respawn(Transform spawnPoint)
         {
-            transform.position = spawnPoint.position;
+            //transform.position = spawnPoint.position;
             healthManager.ResetHealth();
 
             SetSystemsState(true);
+            rb.position = spawnPoint.position;
         }
 
         private void Despawn()
         {
             SetSystemsState(false);
+            transform.position = RespawnManager.Instance.Graveyard.position;
         }
 
         private void SetSystemsState(bool state)
         {
             gameObject.SetActive(state);
-            /*foreach (var system in systemsToDisable)
-            {
-                system.enabled = state;
-            }
-            visualsRoot.SetActive(state);*/
         }
     }
 }

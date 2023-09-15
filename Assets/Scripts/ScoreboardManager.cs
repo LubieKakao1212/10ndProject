@@ -49,14 +49,14 @@ public class ScoreboardManager : ElympicsMonoBehaviour, IInitializable
     void AddDeath(int index)
     {
         scores[index].Value += 1;
-        Debug.Log(index + " has died, current death count: " + scores[index]);
+        //Debug.Log(index + " has died, current death count: " + scores[index]);
         //UpdatePlayerScoreDisplay(index);
     }
 
     void UpdatePlayerScoreDisplay(int index)
     {
         playerScoreDisplays[index].text = "player" + (index + 1) + ": " + scores[index];
-        Debug.Log("situation log updated " + index);
+        //Debug.Log("situation log updated " + index);
     }
 
     // Start is called before the first frame update

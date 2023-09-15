@@ -43,11 +43,10 @@ namespace Tool.Action
             var pos = this.origin;
 #else
             var pos = handler.Barrel.position;
-#endif
-            projectileObj.transform.position = pos;
-            
+#endif      
             Physics2D.IgnoreCollision(handler.GetPlayerCollider, projectileObj.GetComponent<Collider2D>());
             Rigidbody2D rb = projectileObj.GetComponent<Rigidbody2D>();
+            rb.position = pos;
             rb.isKinematic = false;
             rb.velocity = launchVelocity * projectileTempoMul * dir;
             rb.gravityScale *= projectileTempoMul * projectileTempoMul;

@@ -6,7 +6,7 @@ namespace Map.Obstacle
 {
     public class KillGround : MonoBehaviour
     {
-        private void OnCollisionEnter2D(Collision2D collision)
+        private void OnCollisionStay2D(Collision2D collision)
         {
             var health = collision.collider.GetComponent<HealthManager>();
 
