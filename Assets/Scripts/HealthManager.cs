@@ -16,6 +16,9 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
 
     public event Action<float> HealthChanged;
 
+    [SerializeField]
+    private GameObject bloodPrefab;
+
     private void OnHealthUpdated(float oldValue, float newValue)
     {
         HealthChanged?.Invoke(newValue);
@@ -46,6 +49,11 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
     public void ChangeHealth(float value)
     {
         CurrentHealth.Value += value;
+
+        if(Elympics.IsServer) {
+            SpawnBloodRPC();
+        }
+
         if(CurrentHealth.Value <= 0)
         {
             Die();
@@ -69,5 +77,14 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
         rb.velocity = Vector2.zero;
         Transform randomSpawn = respawnPoints[Random.Range(0, respawnPoints.Count)];
         transform.position = randomSpawn.position;*/
+    }
+
+    [ElympicsRpc(ElympicsRpcDirection.ServerToPlayers)]
+    public void SpawnBloodRPC()
+    {
+        var offsetX = UnityEngine.Random.Range(-1f, 1f);
+        var offsetY = UnityEngine.Random.Range(-1f, 1f);
+
+        Instantiate(bloodPrefab, transform.position + new Vector3(offsetX * 0.5f, offsetY), Quaternion.identity);
     }
 }
