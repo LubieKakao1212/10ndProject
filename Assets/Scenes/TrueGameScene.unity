@@ -18454,6 +18454,10 @@ PrefabInstance:
       propertyPath: forceNetworkId
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 847993920383551853, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1448449544621367594, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: generator
       value: 
@@ -18524,11 +18528,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: chunkSize.y
-      value: 32
+      value: 89
       objectReference: {fileID: 0}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: terrainSize.x
-      value: 65
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: terrainSize.y
