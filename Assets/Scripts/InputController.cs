@@ -78,8 +78,8 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
         inputWriter.Write(inputProvider.Jump);
         inputWriter.Write(inputProvider.Fire1);
         inputWriter.Write(inputProvider.Fire2);
-        inputWriter.Write(inputProvider.mouseGlobalPosition.x);
-        inputWriter.Write(inputProvider.mouseGlobalPosition.y);
+        inputWriter.Write(inputProvider.MouseGlobalPosition.x);
+        inputWriter.Write(inputProvider.MouseGlobalPosition.y);
     }
 
 }

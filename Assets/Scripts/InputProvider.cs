@@ -13,7 +13,9 @@ public class InputProvider : MonoBehaviour
     public bool Jump { get; set; }
     public bool Fire1 { get; set; }
     public bool Fire2 { get; set; }
-    public Vector3 mouseGlobalPosition;
+    public Vector3 MouseGlobalPosition => (cameraReference != null) ? cameraReference.ScreenToWorldPoint(mousePosScreen) : Vector3.zero;
+
+    private Vector2 mousePosScreen;
 
     private void Awake ()
     {
@@ -27,13 +29,10 @@ public class InputProvider : MonoBehaviour
 
         input.Player.MousePosition.performed += (ctx) => 
         {
-            var temp = ctx.ReadValue<Vector2>();
-            mouseGlobalPosition.x = temp.x;
-            mouseGlobalPosition.y = temp.y;
-            mouseGlobalPosition.z = 0;
-            mouseGlobalPosition = cameraReference.ScreenToWorldPoint(mouseGlobalPosition);
+            mousePosScreen = ctx.ReadValue<Vector2>();
         };
-        input.Player.MousePosition.canceled += (ctx) => mouseGlobalPosition = Vector3.zero;
+
+        //input.Player.MousePosition.canceled += (ctx) => mouseGlobalPosition = Vector3.zero;
 
         input.Player.PrimaryFire.performed += (ctx) => Fire1 = true;  //NOTE: do broni semi-auto mozna pogrzebac w inpucie, na razie wszystko jest full-auto
         input.Player.PrimaryFire.canceled += (ctx) => Fire1 = false;
