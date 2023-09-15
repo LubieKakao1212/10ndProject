@@ -156,6 +156,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameInitializer: {fileID: 168315565}
   scoreboardManager: {fileID: 973313571}
+  playerInputControllers: []
 --- !u!114 &168315563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,8 +169,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 334c2a3facb248ac8c1a599797c52dae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceNetworkId: 0
-  networkId: 97
+  forceNetworkId: 1
+  networkId: 2
   predictableFor:
     playerIndex: -2
   isUpdatableForNonOwners: 0
@@ -212,7 +213,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 392a52f9f892441489ea31b423401d41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeToStartMatch: 5
+  timeToStartMatch: 15
 --- !u!114 &202723310 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4241265643957601081, guid: 50f38197950596c42a737c8fde17959b, type: 3}
