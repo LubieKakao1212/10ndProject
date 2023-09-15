@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameName: 10nd Game
   gameId: ed7ab2dc-1acb-4ea2-87f3-16122c1b6a4a
-  gameVersion: M3
-  players: 2
-  gameplayScene: Assets/Scenes/GameScene.unity
-  gameplaySceneAsset: {fileID: 102900000, guid: 2e75fa0eb969a234799aee6485313d5a, type: 3}
+  gameVersion: Fin0
+  players: 4
+  gameplayScene: Assets/Scenes/TrueGameScene.unity
+  gameplaySceneAsset: {fileID: 102900000, guid: 01b1641625277a34e87d3563b2965302, type: 3}
   botsInServer: 1
   useWeb: 0
   legacyMatchmakingClient: 0
@@ -57,6 +57,16 @@ MonoBehaviour:
     gameEngineData: 
     matchmakerData: []
   - userId: 1
+    isBot: 1
+    botDifficulty: 0
+    gameEngineData: 
+    matchmakerData: []
+  - userId: 2
+    isBot: 1
+    botDifficulty: 0
+    gameEngineData: 
+    matchmakerData: []
+  - userId: 3
     isBot: 1
     botDifficulty: 0
     gameEngineData: 
