@@ -11,6 +11,7 @@ namespace MatchController
     public class ScoreboardManager : ElympicsMonoBehaviour, IInitializable
     {
         [SerializeField] private PlayerData[] players;
+        public PlayerData[] Players => players;
         [SerializeField] private RectTransform scoreboardObject = null;
         [SerializeField] private GameObject playerPanelPrefab = null;
         [SerializeField] private int victoryTreshold = 10; // NOTE TO SELF, move that to GameStateController
