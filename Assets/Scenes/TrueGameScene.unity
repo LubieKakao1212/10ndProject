@@ -2560,7 +2560,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1966106948056054958, guid: 6ff7e0c954b50994297b11f3b9d010f2, type: 3}
       propertyPath: m_DynamicOccludee
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1966106948056054958, guid: 6ff7e0c954b50994297b11f3b9d010f2, type: 3}
       propertyPath: m_Sprites.Array.size
@@ -5171,7 +5171,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1966106948056054958, guid: 6ff7e0c954b50994297b11f3b9d010f2, type: 3}
       propertyPath: m_DynamicOccludee
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1966106948056054958, guid: 6ff7e0c954b50994297b11f3b9d010f2, type: 3}
       propertyPath: m_LocalAABB.m_Center.x
@@ -18055,6 +18055,7 @@ GameObject:
   - component: {fileID: 1825105252}
   - component: {fileID: 1825105251}
   - component: {fileID: 1825105250}
+  - component: {fileID: 1825105254}
   m_Layer: 0
   m_Name: Spiny
   m_TagString: Untagged
@@ -18200,6 +18201,48 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1825105254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825105248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b709081092fa45a2b4aeaf1d001c9119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  positionConfig:
+    synchronizationEnabled: 0
+    tolerance: 0.01
+  rotationConfig:
+    synchronizationEnabled: 1
+    tolerance: 1
+  velocityConfig:
+    synchronizationEnabled: 0
+    tolerance: 0.01
+  angularVelocityConfig:
+    synchronizationEnabled: 1
+    tolerance: 1
+  dragConfig:
+    synchronizationEnabled: 0
+    tolerance: 0.01
+  angularDragConfig:
+    synchronizationEnabled: 0
+    tolerance: 0.01
+  inertiaConfig:
+    synchronizationEnabled: 0
+    tolerance: 0.01
+  massConfig:
+    synchronizationEnabled: 0
+    tolerance: 0.01
+  gravityScaleConfig:
+    synchronizationEnabled: 0
+    tolerance: 0.01
+  isKinematicConfig:
+    synchronizationEnabled: 0
+    tolerance: 0
 --- !u!1 &1834247075
 GameObject:
   m_ObjectHideFlags: 0
@@ -18454,10 +18497,6 @@ PrefabInstance:
       propertyPath: forceNetworkId
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 847993920383551853, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1448449544621367594, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: generator
       value: 
@@ -18524,11 +18563,11 @@ PrefabInstance:
       objectReference: {fileID: 1250884011690574917, guid: b9fa1c0dff84acf42ab876543e68cd4a, type: 3}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: chunkSize.x
-      value: 32
+      value: 89
       objectReference: {fileID: 0}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: chunkSize.y
-      value: 89
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 6235421648284623643, guid: b43a6e0f04ff8254a8b43380b1cbc2a4, type: 3}
       propertyPath: terrainSize.x

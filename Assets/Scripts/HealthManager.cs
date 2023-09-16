@@ -50,7 +50,7 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
     {
         CurrentHealth.Value += value;
 
-        if(Elympics.IsServer) {
+        if(value < 0 && Elympics.IsServer) {
             SpawnBloodRPC();
         }
 
