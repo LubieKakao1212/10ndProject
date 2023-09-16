@@ -16,7 +16,7 @@ namespace Spawning
 
         [SerializeField]
         private GameObject visualsRoot;
-        public event Action<int> HasBeenKilled;
+        public event Action<int, int> HasBeenKilled; //<int victim, int killer>
 
         private void Awake()
         {
@@ -44,10 +44,10 @@ namespace Spawning
             }
         }
 
-        private void OnDeath()
+        private void OnDeath(int killer)
         {
             Despawn();
-            HasBeenKilled?.Invoke((int)PredictableFor);
+            HasBeenKilled?.Invoke((int)PredictableFor, killer);
             RespawnManager.Instance.AddTimerForPlayer(this);
         }
 

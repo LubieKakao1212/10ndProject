@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Elympics;
 using Spawning;
-using UnityEngine.UI;
-using TMPro;
+
 
 namespace MatchController
 {
@@ -12,62 +11,95 @@ namespace MatchController
     {
         [SerializeField] private PlayerData[] players;
         public PlayerData[] Players => players;
-        [SerializeField] private RectTransform scoreboardObject = null;
-        [SerializeField] private GameObject playerPanelPrefab = null;
         [SerializeField] private int victoryTreshold = 10; // NOTE TO SELF, move that to GameStateController
         private List<PlayerRespawner> respawners = new List<PlayerRespawner>();
         //private List<int> scores = new List<int>();
-        private List<TextMeshProUGUI> playerScoreDisplays = new List<TextMeshProUGUI>();
-        public ElympicsList<ElympicsInt> scores = null;
+
+        public ElympicsList<ElympicsInt> scoresFrags = null;
+        public ElympicsList<ElympicsInt> scoresDeaths = null;
         public ElympicsInt WinnerPlayerId { get; } = new ElympicsInt(-1);
+        [SerializeField] private ScoreBdDisplay scoreBoardDisplay = null;
         public void Initialize()
         {
-            scores = new ElympicsList<ElympicsInt>(() => new ElympicsInt(0));
+            scoresFrags = new ElympicsList<ElympicsInt>(() => new ElympicsInt(0));
+            scoresDeaths = new ElympicsList<ElympicsInt>(() => new ElympicsInt(0));
 
             foreach(PlayerData player in players)
             {
                 respawners.Add(player.GetComponent<PlayerRespawner>());
-                scores.Add().Value = 0;
-                respawners[respawners.Count - 1].HasBeenKilled += AddDeath;
+                scoresFrags.Add().Value = 0;
+                scoresDeaths.Add().Value = 0;
+                respawners[respawners.Count - 1].HasBeenKilled += AddScore;
 
-                RectTransform newUiElement = Instantiate(playerPanelPrefab, scoreboardObject).GetComponent<RectTransform>();
-                TextMeshProUGUI newText = newUiElement.GetChild(0).GetComponent<TextMeshProUGUI>();
+                scoreBoardDisplay.AddScoreboardEntry();
+
+                scoreBoardDisplay.UpdatePlayerScoreDisplay(respawners.Count - 1, 0, 0);
+
                 
-                playerScoreDisplays.Add(newText);
-                UpdatePlayerScoreDisplay(respawners.Count - 1);
-                newUiElement.localPosition = new Vector3 (0, (respawners.Count - 1) * -30, 0);
-
-                Debug.Log("Adding stuff");
-                scores[respawners.Count - 1].ValueChanged += (vOld, vNew) =>
+                scoresFrags[respawners.Count - 1].ValueChanged += (vOld, vNew) =>
                 {
                     if (vOld != vNew)
                     {
-                        for(int i = 0; i < scores.Count; i++)
+                        for(int i = 0; i < scoresFrags.Count; i++)
                         {
-                            UpdatePlayerScoreDisplay(i);//just works
+                            scoreBoardDisplay.UpdatePlayerScoreDisplay(i, scoresFrags[i].Value, scoresDeaths[i].Value);//just works
+                        }
+                    }
+                };
+                scoresDeaths[respawners.Count - 1].ValueChanged += (vOld, vNew) =>
+                {
+                    if (vOld != vNew)
+                    {
+                        for(int i = 0; i < scoresDeaths.Count; i++)
+                        {
+                            scoreBoardDisplay.UpdatePlayerScoreDisplay(i, scoresFrags[i].Value, scoresDeaths[i].Value);//just works
                         }
                     }
                 };
             }
         }
 
-        void AddDeath(int index)
+        void AddScore(int victim, int killer)
         {
-            scores[index].Value += 1;
-            Debug.Log(index + " has died, current death count: " + scores[index].Value + "; " + (victoryTreshold - scores[index].Value) + " kills to win");
-            if(scores[index].Value >= victoryTreshold)
+            scoresDeaths[victim].Value += 1;
+            if(victim == killer || killer == -1)//suicide
             {
-                WinnerPlayerId.Value = index;
-                Debug.Log(index + " has reachend the required score " + WinnerPlayerId.Value);
+                scoresFrags[victim].Value -= 1;
+                if(scoresFrags[victim].Value < 0)
+                    scoresFrags[victim].Value = 0;
+                return;
+            } 
+
+            scoresFrags[killer].Value += 1;
+            Debug.Log(killer + " has earned a frag, current kill count: " + scoresFrags[killer].Value + "; " + (victoryTreshold - scoresFrags[killer].Value) + " kills to win");
+            if(scoresFrags[killer].Value >= victoryTreshold)
+            {
+                WinnerPlayerId.Value = killer;
+                Debug.Log(killer + " has reachend the required score " + WinnerPlayerId.Value);
             }
             //UpdatePlayerScoreDisplay(index);
         }
 
-        void UpdatePlayerScoreDisplay(int index)
+        /*void AddFrag(int index, bool removeKill = false)
         {
-            playerScoreDisplays[index].text = "player" + (index + 1) + ": " + scores[index];
-            //Debug.Log("situation log updated " + index);
-        }
+            if(removeKill)//suicide
+            {
+                scoresFrags[index].Value -= 1;
+                if(scoresFrags[index].Value < 0)
+                    scoresFrags[index].Value = 0;
+                return;
+            } 
+
+            scoresFrags[index].Value += 1;
+            Debug.Log(index + " has earned a frag, current kill count: " + scoresFrags[index].Value + "; " + (victoryTreshold - scoresFrags[index].Value) + " kills to win");
+            if(scoresFrags[index].Value >= victoryTreshold)
+            {
+                WinnerPlayerId.Value = index;
+                Debug.Log(index + " has reachend the required score " + WinnerPlayerId.Value);
+            }
+        }*/
+
+        
 
         // Start is called before the first frame update
         void Start()

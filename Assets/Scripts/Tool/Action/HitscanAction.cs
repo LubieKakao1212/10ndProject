@@ -9,7 +9,7 @@ namespace Tool.Action
     {
         public float alpha;
         public float range;
-        public override void Execute(ToolHandler handler, Vector2 target)
+        public override void Execute(ToolHandler handler, Vector2 target, int ownerIx)
         {
             Vector2 dir = new Vector2();
             Vector2 origin = handler.transform.position;
@@ -23,7 +23,7 @@ namespace Tool.Action
                 {
                     if (hit.transform.TryGetComponent(out HealthManager healthManager))
                     {
-                        healthManager.ChangeHealth(-alpha);
+                        healthManager.ChangeHealth(-alpha, ownerIx);
                     }
                     else
                     {

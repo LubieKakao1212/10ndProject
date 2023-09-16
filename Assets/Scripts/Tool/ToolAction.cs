@@ -8,7 +8,7 @@ namespace Tool
     public abstract class ToolAction : ScriptableObject
     {
         //public float alpha;
-        public abstract void Execute(ToolHandler handler, Vector2 target);
+        public abstract void Execute(ToolHandler handler, Vector2 target, int ownerIx);
 
         //protected abstract void Action();
     }

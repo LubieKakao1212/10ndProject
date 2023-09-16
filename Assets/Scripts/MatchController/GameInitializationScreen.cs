@@ -25,7 +25,7 @@ namespace MatchController
             gameStateController.CurrentGameState.ValueChanged += SetScreenDisplayBasedOnCurrentGameState;
         }
 
-         private void UpdateTimeToStartMatchDisplay(float lastValue, float newValue)
+        private void UpdateTimeToStartMatchDisplay(float lastValue, float newValue)
         {
             string newText = "The game starts in: ";
             newText += Mathf.Ceil(newValue).ToString();

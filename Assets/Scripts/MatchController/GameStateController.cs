@@ -8,6 +8,7 @@ namespace MatchController
     public class GameStateController : ElympicsMonoBehaviour, IInitializable, IUpdatable
     {
         [SerializeField] private GameInitializer gameInitializer = null;
+        [SerializeField] private GameEnder gameEnder = null;
         [SerializeField] private ScoreboardManager scoreboardManager = null;
         public ElympicsInt CurrentGameState { get; } = new ElympicsInt((int)GameState.Prematch);
         public static GameStateController Singleton { get; private set; } = null;
@@ -76,6 +77,7 @@ namespace MatchController
             {
                 ChangeGameState(GameState.MatchEnded);
                 Debug.Log("game finished, winner - " + scoreboardManager.WinnerPlayerId.Value);
+                gameEnder.EndMatch();
             }
         }
     }

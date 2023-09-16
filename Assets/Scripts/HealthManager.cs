@@ -12,7 +12,7 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
     public ElympicsBool IsDead { get; protected set; } = new ElympicsBool(false);
     public ElympicsFloat CurrentHealth { get; set; } = new ElympicsFloat(100.0f);
 
-    public event Action OnLocalDeath;
+    public event Action<int> OnLocalDeath;
 
     public event Action<float> HealthChanged;
 
@@ -28,27 +28,27 @@ public class HealthManager : ElympicsMonoBehaviour, IUpdatable, IInitializable
         CurrentHealth.Value = MaxHealth;
     }
 
-    private void Die()
+    private void Die(int killer)
     {
         if (!IsDead.Value)
         {
             CurrentHealth.Value = 0;
             IsDead.Value = true;
-            OnLocalDeath?.Invoke();
+            OnLocalDeath?.Invoke(killer);
         }
     }
 
     public void SetDead()
     {
-        Die();
+        Die(-1);
     }
 
-    public void ChangeHealth(float value)
+    public void ChangeHealth(float value, int damageOwner)
     {
         CurrentHealth.Value += value;
         if(CurrentHealth.Value <= 0)
         {
-            Die();
+            Die(damageOwner);
         }
     }
 

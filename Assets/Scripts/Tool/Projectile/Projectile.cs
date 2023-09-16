@@ -34,7 +34,7 @@ namespace Tool.Projectile
         protected virtual void Detonate()
         {
             Vector2 origin = transform.position;
-            ToolUtility.DoMixedAOEWithVisuals(Elympics, explosionVisuals, origin, explosionRadius, damage, terrainDamage: terrainDamage);
+            ToolUtility.DoMixedAOEWithVisuals(Elympics, explosionVisuals, origin, explosionRadius, damage, terrainDamage, terrainDamage, (int)this.PredictableFor);
 
             ElympicsDestroy(gameObject);
         }

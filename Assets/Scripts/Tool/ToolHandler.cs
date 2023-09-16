@@ -81,7 +81,7 @@ namespace Tool
 			//Debug.Log("Firing main cannon");
 			if (IsReady)
 			{
-				tool.PrimaryAction(this, target);
+				tool.PrimaryAction(this, target, (int)this.PredictableFor);
 				currentTimeBetweenShots.Value = 0.0f;
 			}
 		}
@@ -94,7 +94,7 @@ namespace Tool
 			}
 			if (IsReady)//<- wymagany dodatkowy warunek
 			{
-				tool.SecondaryAction(this, target);
+				tool.SecondaryAction(this, target, (int)this.PredictableFor);
 				currentTimeBetweenShots.Value = 0.0f;// <- Lubiekakao dodaj cooldowny
 			}
 		}
