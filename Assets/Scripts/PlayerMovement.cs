@@ -129,12 +129,13 @@ public class PlayerMovement : MonoBehaviour, IObservable
         return speedDelta;
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionStay2D(Collision2D collision)
     {
-        if (collision.collider.tag == Tags.Terrain)
+        remainingJumps = maxJumps;
+        /*if (collision.collider.tag == Tags.Terrain)
         {
             remainingJumps = maxJumps;
-        }
+        }*/
 
         /*int check = collision.GetContacts(contacts);
         //List<ContactPoint2D> contacts = new List<ContactPoint2D>();

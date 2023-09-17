@@ -11,6 +11,11 @@ namespace Networking
         [SerializeField]
         private Button[] buttons;
 
+        public void Exit()
+        {
+            Application.Quit();
+        }
+
         public void Duel()
         {
             JoinLobby("Duel");
