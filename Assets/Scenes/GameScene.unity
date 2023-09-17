@@ -522,10 +522,6 @@ PrefabInstance:
       propertyPath: gameStateController
       value: 
       objectReference: {fileID: 168315562}
-    - target: {fileID: 4014259132061134585, guid: 5f48c5be4ff77384298218f9970c1977, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 300
-      objectReference: {fileID: 0}
     - target: {fileID: 5919854006727890157, guid: 5f48c5be4ff77384298218f9970c1977, type: 3}
       propertyPath: networkId
       value: 104

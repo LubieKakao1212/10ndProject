@@ -35,25 +35,20 @@ namespace MatchController
 
                 scoreBoardDisplay.UpdatePlayerScoreDisplay(respawners.Count - 1, 0, 0);
 
-                
+                var idx = respawners.Count - 1;
+
                 scoresFrags[respawners.Count - 1].ValueChanged += (vOld, vNew) =>
                 {
                     if (vOld != vNew)
                     {
-                        for(int i = 0; i < scoresFrags.Count; i++)
-                        {
-                            scoreBoardDisplay.UpdatePlayerScoreDisplay(i, scoresFrags[i].Value, scoresDeaths[i].Value);//just works
-                        }
+                        scoreBoardDisplay.UpdatePlayerScoreDisplay(idx, scoresFrags[idx].Value, scoresDeaths[idx].Value);
                     }
                 };
                 scoresDeaths[respawners.Count - 1].ValueChanged += (vOld, vNew) =>
                 {
                     if (vOld != vNew)
                     {
-                        for(int i = 0; i < scoresDeaths.Count; i++)
-                        {
-                            scoreBoardDisplay.UpdatePlayerScoreDisplay(i, scoresFrags[i].Value, scoresDeaths[i].Value);//just works
-                        }
+                        scoreBoardDisplay.UpdatePlayerScoreDisplay(idx, scoresFrags[idx].Value, scoresDeaths[idx].Value);
                     }
                 };
             }
