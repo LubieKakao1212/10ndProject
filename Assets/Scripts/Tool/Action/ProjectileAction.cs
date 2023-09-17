@@ -28,13 +28,12 @@ namespace Tool.Action
 
         [Header("Debug")]
         [SerializeField] private Vector2 dir;        
-        [SerializeField] private Vector2 origin;        
-
-        public override void Execute(ToolHandler handler, Vector2 target)
+        [SerializeField] private Vector2 origin;
+        public override void Execute(ToolHandler handler, Vector2 target, int ownerIx)
         {
             Vector2 origin = handler.transform.position;
-            var dir = (target - origin).normalized;
-            var projectileObj = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, handler.PlayerData.PlayerId);
+            dir = (target - origin).normalized;
+            var projectileObj = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, handler.PlayerData.PlayerId);//<-- DOUBLE CHECK IF RIGHT PREDICTABLE FOR VALUE SET
             //var projectile = handler.ElympicsInstantiate(projectilePrefab.gameObject.name, ElympicsPlayer.World);
 
             // ^^^ ummm... nie mam pojecia czemu to dziala

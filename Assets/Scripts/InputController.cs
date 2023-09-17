@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Elympics;
 using Tool;
+using MatchController;
 
 [RequireComponent(typeof(InputProvider))]
 public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializable, IUpdatable
@@ -11,6 +12,8 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
     [SerializeField] private PlayerData playerData = null;
     [SerializeField] private PlayerMovement playerMovement = null;
     [SerializeField] private ToolHandler toolHandler = null;
+
+    public ElympicsBool IsImmobilized { get; set;} = new ElympicsBool(true);
 
     public void ElympicsUpdate()
     {
@@ -29,6 +32,16 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
             inputReader.Read(out mousePos.x);
             inputReader.Read(out mousePos.y);
         }
+
+        //Debug.Log(IsImmobilized.Value);
+        if(IsImmobilized.Value)
+        {
+            sidewaysMovement = 0.0f;
+            jump = false;
+            fire1 = false;
+            fire2 = false;
+        }
+            //return;
 
         ProcessMovement(sidewaysMovement, jump, fire1, fire2, mousePos);
     }
@@ -60,6 +73,11 @@ public class InputController : ElympicsMonoBehaviour, IInputHandler, IInitializa
     public void Initialize()
     {
 		this.inputProvider = GetComponent<InputProvider>();
+        GameStateController.Singleton.playerInputControllers.Add(this);
+        /*foreach (InputController inputController in GameStateController.Singleton.playerInputControllers)
+        {
+            Debug.Log("testing " + inputController);
+        }*/
     }
 
     public void OnInputForBot(IInputWriter inputSerializer)

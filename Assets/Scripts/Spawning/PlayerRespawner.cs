@@ -16,7 +16,7 @@ namespace Spawning
 
         [SerializeField]
         private GameObject visualsRoot;
-        public event Action<int> HasBeenKilled;
+        public event Action<int, int> HasBeenKilled; //<int victim, int killer>
 
         private Rigidbody2D rb;
 
@@ -47,11 +47,10 @@ namespace Spawning
             }
         }
 
-        private void OnDeath()
+        private void OnDeath(int killer)
         {
             Despawn();
-            HasBeenKilled?.Invoke((int)PredictableFor);
-            //RespawnManager.Instance.MovePlayerToSpawnpoint(this);
+            HasBeenKilled?.Invoke((int)PredictableFor, killer);
             RespawnManager.Instance.AddTimerForPlayer(this);
         }
 

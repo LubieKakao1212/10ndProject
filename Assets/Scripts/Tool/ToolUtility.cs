@@ -11,7 +11,7 @@ namespace Tool
 {
     public static class ToolUtility
     {
-        public static void DoDamageAOE(Vector2 origin, float radius, float damage)
+        public static void DoDamageAOE(Vector2 origin, float radius, float damage, int ownerIx)
         {
             Collider2D[] resoults = Physics2D.OverlapCircleAll(origin, radius);
             foreach (Collider2D resoult in resoults)
@@ -21,7 +21,7 @@ namespace Tool
                 {
                     if (resoult.transform.TryGetComponent(out HealthManager healthManager))
                     {
-                        healthManager.ChangeHealth(-damage);
+                        healthManager.ChangeHealth(-damage, ownerIx);
                     }
                 }
             }
@@ -51,17 +51,17 @@ namespace Tool
             return detected;
         }
 
-        public static void DoMixedAOE(Vector2 origin, float radius, float damage, float terrainDamageRadiusMul = 1.1f, float terrainDamage = 2f)
+        public static void DoMixedAOE(Vector2 origin, float radius, float damage, float terrainDamageRadiusMul = 1.1f, float terrainDamage = 2f, int ownerIx = -1)
         {
-            DoDamageAOE(origin, radius, damage);
+            DoDamageAOE(origin, radius, damage, ownerIx);
             DoTerrainAOE(origin, radius * terrainDamageRadiusMul, terrainDamage);
         }
 
-        public static void DoMixedAOEWithVisuals(IElympics elympics,  ExplosionVisuals visualsPrefab, Vector2 origin, float radius, float damage, float terrainDamageRadiusMul = 1.1f, float terrainDamage = 2f)
+        public static void DoMixedAOEWithVisuals(IElympics elympics,  ExplosionVisuals visualsPrefab, Vector2 origin, float radius, float damage, float terrainDamageRadiusMul = 1.1f, float terrainDamage = 2f, int ownerIx = -1)
         {
             if (elympics.IsServer)
             {
-                DoMixedAOE(origin, radius, damage, terrainDamageRadiusMul, terrainDamage);
+                DoMixedAOE(origin, radius, damage, terrainDamageRadiusMul, terrainDamage, ownerIx);
             }
             else if(elympics.IsClient)
             {
