@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1258439636
 Transform:
   m_ObjectHideFlags: 0
@@ -40,7 +40,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1258439635}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 334c2a3facb248ac8c1a599797c52dae, type: 3}
   m_Name: 
@@ -94,7 +94,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7487125256474861897
 Transform:
   m_ObjectHideFlags: 0
@@ -167,7 +167,6 @@ GameObject:
   - component: {fileID: 2410012679760392292}
   - component: {fileID: 2964166293326983150}
   - component: {fileID: 3548101019650343566}
-  - component: {fileID: 1534437769807694685}
   m_Layer: 0
   m_Name: AdditionalSystems
   m_TagString: Untagged
@@ -202,8 +201,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 334c2a3facb248ac8c1a599797c52dae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forceNetworkId: 0
-  networkId: 27
+  forceNetworkId: 1
+  networkId: 1
   predictableFor:
     playerIndex: -2
   isUpdatableForNonOwners: 1
@@ -244,10 +243,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameInitializer: {fileID: 2964166293326983150}
-  gameEnder: {fileID: 0}
+  gameEnder: {fileID: 3548101019650343566}
   scoreboardManager: {fileID: 0}
   playerInputControllers: []
-  timeTillForceMatchFinish: 3
+  timeTillForceMatchFinish: 5
 --- !u!114 &2964166293326983150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,25 +273,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timeToEndMatch: 15
---- !u!114 &1534437769807694685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4510618639575450348}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 469d9f4ccc0ccbb4799dd0317e6b605f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  players: []
-  victoryTreshold: 10
-  scoresFrags:
-    values: []
-  scoresDeaths:
-    values: []
-  scoreBoardDisplay: {fileID: 0}
 --- !u!1001 &271907552272727433
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -302,7 +282,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2826778636150675420, guid: f96262bc694c229408688203398b88ed, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4462764667887762435, guid: f96262bc694c229408688203398b88ed, type: 3}
       propertyPath: m_LocalPosition.x

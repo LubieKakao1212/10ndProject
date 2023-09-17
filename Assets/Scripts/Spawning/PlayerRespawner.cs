@@ -17,6 +17,7 @@ namespace Spawning
         [SerializeField]
         private GameObject visualsRoot;
         public event Action<int, int> HasBeenKilled; //<int victim, int killer>
+        public event Action HasRespawned;
 
         private Rigidbody2D rb;
 
@@ -61,6 +62,7 @@ namespace Spawning
 
             SetSystemsState(true);
             rb.position = spawnPoint.position;
+            HasRespawned?.Invoke();
         }
 
         private void Despawn()

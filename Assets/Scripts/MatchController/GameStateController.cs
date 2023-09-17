@@ -81,6 +81,7 @@ namespace MatchController
             }
             //Debug.Log("hello? " + (GameState)CurrentGameState);
             //ChangeGameState(GameState.GameplayMatchRunning);
+            //Debug.Log("testing for null" + scoreboardManager.WinnerPlayerId + "  " + CurrentTimeTillForceMatchFinish);
             if ((scoreboardManager.WinnerPlayerId.Value >= 0 || CurrentTimeTillForceMatchFinish.Value > timeTillForceMatchFinish)
                  && (GameState)CurrentGameState.Value == GameState.GameplayMatchRunning)
             {

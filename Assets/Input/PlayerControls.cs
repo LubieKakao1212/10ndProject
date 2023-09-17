@@ -164,6 +164,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""69ad2b40-74dc-4043-a651-378877ee164c"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""e623911d-f51e-476c-87a7-d9c32c111b44"",
                     ""path"": ""<Mouse>/position"",
                     ""interactions"": """",
