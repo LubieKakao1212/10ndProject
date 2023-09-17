@@ -54,8 +54,11 @@ public class ScoreBdDisplay : MonoBehaviour
     //playerList.Sort((p1,p2)=>p1.score.CompareTo(p2.score));
     public void DetermineAndDisplayWinner()
     {
+        Debug.Log("list:" + playerScoreDisplays);
         finalPlayerScoreDisplays.AddRange(playerScoreDisplays);
+        Debug.Log("list:" + finalPlayerScoreDisplays);
         finalPlayerScoreDisplays.Sort(ComparePlayerScores);
+        Debug.Log("list:" + finalPlayerScoreDisplays);
         int index = 0;
         foreach(displayText dt in finalPlayerScoreDisplays)
         {

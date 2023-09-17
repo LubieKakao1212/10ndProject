@@ -85,7 +85,8 @@ namespace MatchController
                  && (GameState)CurrentGameState.Value == GameState.GameplayMatchRunning)
             {
                 ChangeGameState(GameState.MatchEnded);
-                scoreboardManager.DisplayFinalScore();
+                if(Elympics.IsServer)
+                    scoreboardManager.DisplayFinalScore();
                 Debug.Log("game finished, winner - " + scoreboardManager.WinnerPlayerId.Value);
                 gameEnder.EndMatch();
             }
