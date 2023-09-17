@@ -9,12 +9,30 @@ namespace Networking
     public class LobbyHandler : MonoBehaviour
     {
         [SerializeField]
-        private Button button;
+        private Button[] buttons;
 
-        public void JoinLobby()
+        public void Duel()
         {
-            ElympicsLobbyClient.Instance.PlayOnlineInRegion(null, null, null, "FreeForAll");
-            button.enabled = false;
+            JoinLobby("Duel");
+        }
+
+        public void ThreePlayerMatch()
+        {
+            JoinLobby("3Player");
+        }
+
+        public void FourPlayerMatch()
+        {
+            JoinLobby("4Player");
+        }
+
+        private void JoinLobby(string queue)
+        {
+            ElympicsLobbyClient.Instance.PlayOnlineInRegion(null, null, null, queue);
+            foreach (var button in buttons)
+            {
+                button.interactable = false;
+            }
         }
     }
 }

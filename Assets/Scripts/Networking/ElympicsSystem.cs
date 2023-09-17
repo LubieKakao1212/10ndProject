@@ -24,7 +24,7 @@ namespace Networking
 
         public void Initialize()
         {
-            Assert.IsNull(Instance, $"Duplicate ElympicsClock on {Instance} and {this}");
+            Assert.IsNull(Instance, $"Duplicate ElympicsSystem on {Instance} and {this}");
 
             Instance = this;
         }
