@@ -450,11 +450,11 @@ RectTransform:
   m_Father: {fileID: 9014559751274632565}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 7.5, y: 0}
-  m_SizeDelta: {x: -15, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 15, y: -15}
+  m_SizeDelta: {x: 258, y: 100}
+  m_Pivot: {x: 0, y: 1}
 --- !u!222 &388140759174601486
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -483,11 +483,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'You''ve died!
-
-    Respawning.
-
-'
+  m_text: "You are DEAD but you will still respawn in some time but there is still
+    hope for an ending Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
+    placerat in quam et luctus. Phasellus id diam iaculis, aliquet neque sollicitudin,
+    convallis purus. Vestibulum let viverra tempus felis, me vitae pellentesque nibh
+    cursus eu. Curabitur tell orci ligula, rhoncus ut finibus in, hendrerit sit amet
+    you purus. Duis a sem ac arcu can condimentum a condimentum. Phasellus porta
+    erat luctus, ultrices lectus nec, consequat story tellus. Vivamus read at velit
+    sed metus mollis fringilla. Za\u017C\xF3\u0142\u0107 g\u0119\u015Bl\u0105 ja\u017A\u0144
+    Litwo! Ojczyzno moja! Ile ci\u0119 trzeba ceni\u0107, ten tylko si\u0119 dowie,
+    Kto ci\u0119 straci\u0142. Dzi\u015B pi\u0119kno\u015B\u0107 tw\u0105 w ca\u0142ej
+    ozdobie Widz\u0119 i opisuj\u0119, bo t\u0119skni\u0119 po tobie."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -514,8 +520,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -612,7 +618,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forceNetworkId: 0
-  networkId: 155
+  networkId: 162
   predictableFor:
     playerIndex: -2
   isUpdatableForNonOwners: 0
@@ -1280,7 +1286,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forceNetworkId: 0
-  networkId: 156
+  networkId: 160
   predictableFor:
     playerIndex: -2
   isUpdatableForNonOwners: 0
@@ -1532,7 +1538,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forceNetworkId: 0
-  networkId: 154
+  networkId: 161
   predictableFor:
     playerIndex: -2
   isUpdatableForNonOwners: 0
