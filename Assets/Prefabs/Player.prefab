@@ -57,6 +57,7 @@ GameObject:
   - component: {fileID: 7952981687883124877}
   - component: {fileID: 6882630887766427698}
   - component: {fileID: 7028893492087363764}
+  - component: {fileID: 884398812622605598}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -380,6 +381,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animations: {fileID: 1567417160576429763}
   movement: {fileID: 1371787591382277206}
+--- !u!114 &884398812622605598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3023711503847239200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deebdf46ba1629d45a2321b64bc7e8e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerRespawner: {fileID: 4363238941936530986}
 --- !u!1 &4997219831822328162
 GameObject:
   m_ObjectHideFlags: 0
