@@ -13,9 +13,12 @@ namespace MatchController
         public ElympicsInt CurrentGameState { get; } = new ElympicsInt((int)GameState.Prematch);
         public static GameStateController Singleton { get; private set; } = null;
         public List<InputController> playerInputControllers = new List<InputController>();
+        [SerializeField] private float timeTillForceMatchFinish = 3.0f;// in minutes
+        public ElympicsFloat CurrentTimeTillForceMatchFinish { get; } = new ElympicsFloat(0.0f);
 
         private void Awake()
         {
+            timeTillForceMatchFinish *= 60;
             /*if (Singleton != null && Singleton != this) 
             { 
                 Destroy(this); 
@@ -28,6 +31,7 @@ namespace MatchController
 
         public void Initialize()
         {
+            CurrentTimeTillForceMatchFinish.Value = 0;
             gameInitializer.InitializeMatch(() => ChangeGameState(GameState.GameplayMatchRunning));
             if (Singleton != null && Singleton != this) 
             { 
@@ -71,11 +75,17 @@ namespace MatchController
 
         public void ElympicsUpdate()
         {
+            if((GameState)CurrentGameState.Value == GameState.GameplayMatchRunning)
+            {
+                CurrentTimeTillForceMatchFinish.Value += Elympics.TickDuration;
+            }
             //Debug.Log("hello? " + (GameState)CurrentGameState);
             //ChangeGameState(GameState.GameplayMatchRunning);
-            if (scoreboardManager.WinnerPlayerId.Value >= 0 && (GameState)CurrentGameState.Value == GameState.GameplayMatchRunning)
+            if ((scoreboardManager.WinnerPlayerId.Value >= 0 || CurrentTimeTillForceMatchFinish.Value > timeTillForceMatchFinish)
+                 && (GameState)CurrentGameState.Value == GameState.GameplayMatchRunning)
             {
                 ChangeGameState(GameState.MatchEnded);
+                scoreboardManager.DisplayFinalScore();
                 Debug.Log("game finished, winner - " + scoreboardManager.WinnerPlayerId.Value);
                 gameEnder.EndMatch();
             }

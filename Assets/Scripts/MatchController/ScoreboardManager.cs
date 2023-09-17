@@ -80,6 +80,12 @@ namespace MatchController
             //UpdatePlayerScoreDisplay(index);
         }
 
+        [ElympicsRpc(ElympicsRpcDirection.ServerToPlayers)]
+        public void DisplayFinalScore()
+        {
+            scoreBoardDisplay.DetermineAndDisplayWinner();
+        }
+
         /*void AddFrag(int index, bool removeKill = false)
         {
             if(removeKill)//suicide
@@ -101,16 +107,5 @@ namespace MatchController
 
         
 
-        // Start is called before the first frame update
-        void Start()
-        {
-            
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-            
-        }
     }
 }

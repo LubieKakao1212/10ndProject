@@ -159,6 +159,7 @@ MonoBehaviour:
   gameEnder: {fileID: 168315566}
   scoreboardManager: {fileID: 973313571}
   playerInputControllers: []
+  timeTillForceMatchFinish: 3
 --- !u!114 &168315563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -521,6 +522,10 @@ PrefabInstance:
       propertyPath: gameStateController
       value: 
       objectReference: {fileID: 168315562}
+    - target: {fileID: 4014259132061134585, guid: 5f48c5be4ff77384298218f9970c1977, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 300
+      objectReference: {fileID: 0}
     - target: {fileID: 5919854006727890157, guid: 5f48c5be4ff77384298218f9970c1977, type: 3}
       propertyPath: networkId
       value: 104

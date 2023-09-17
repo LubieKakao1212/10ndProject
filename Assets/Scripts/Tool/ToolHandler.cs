@@ -81,7 +81,7 @@ namespace Tool
 			//Debug.Log("Firing main cannon");
 			if (IsReady)
 			{
-				tool.PrimaryAction(this, target, (int)this.PredictableFor);
+				tool.PrimaryAction(this, target, (int)this.PredictableFor); //update
 				currentTimeBetweenShots.Value = 0.0f;
 			}
 		}
