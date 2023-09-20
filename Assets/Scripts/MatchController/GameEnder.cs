@@ -39,6 +39,7 @@ public class GameEnder : ElympicsMonoBehaviour, IUpdatable
                 if(Elympics.IsClient)
                 {
                     Elympics.Disconnect();
+                    Application.Quit();
                 }
             }
         }
