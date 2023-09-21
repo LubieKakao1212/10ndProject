@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameName: 10nd Game
   gameId: ed7ab2dc-1acb-4ea2-87f3-16122c1b6a4a
-  gameVersion: Fin12
+  gameVersion: PancakesAreDelicious
   players: 4
   gameplayScene: Assets/Scenes/TrueGameScene.unity
   gameplaySceneAsset: {fileID: 102900000, guid: 01b1641625277a34e87d3563b2965302, type: 3}
@@ -40,7 +40,7 @@ MonoBehaviour:
   prediction: 1
   predictionLimitInTicks: 8
   detailedNetworkLog: 0
-  mode: 1
+  mode: 2
   halfRemoteMode: 0
   useWebInHalfRemote: 0
   ipForHalfRemoteMode: 127.0.0.1
